@@ -78,9 +78,9 @@
     border-bottom: 1px solid var(--border-soft);
     padding: 12px 20px;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 16px;
+    gap: 10px 16px;
   }
   .brand-lockup { display: flex; align-items: center; gap: 10px; }
   .brand-mark {
@@ -91,15 +91,24 @@
   .brand-title { font-size: 17px; font-weight: 600; color: var(--ink-bright); }
   .brand-sub { font-size: 13.5px; color: var(--ink-muted); }
 
-  .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .nav-tabs {
+    grid-column: 1 / -1;
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-soft);
+  }
   .nav-tab {
-    min-height: 44px;
-    padding: 0 16px;
-    border-radius: 10px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 9px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--ink-muted);
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -429,17 +438,22 @@
   }
   .modal-body { padding: 22px; overflow: auto; }
 
+  .mono, pre { overflow-wrap: anywhere; word-break: break-word; }
+  .top-header > *, .overview-two-col > *, .qram-item, .score-tile { min-width: 0; }
+  #db-kem-label { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+
   @media (max-width: 1024px) and (min-width: 641px) {
-    .top-header { grid-template-columns: 1fr auto; }
+    .top-header { grid-template-columns: minmax(0, 1fr) auto; }
     .nav-tabs { grid-column: 1 / -1; justify-content: flex-start; }
     .pdf-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .qram-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .top-header { grid-template-columns: 1fr; gap: 10px; }
-    .nav-tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+    .top-header { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .nav-tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
+    .nav-tab { flex: 0 0 auto; white-space: nowrap; }
     .scan-grid, .overview-two-col, .score-row, .kpi-grid-4, .pdf-grid-4, .qram-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
@@ -469,6 +483,7 @@
     <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="findings" id="tab-btn-findings">2. Findings &amp; Fixes</button>
     <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="qram">3. 9-Question Risk Score</button>
     <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="reports">4. Segmented PDFs &amp; CBOM</button>
+    <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="deadbolt" id="tab-btn-deadbolt">5. Phase 2 · Deadbolt Shield</button>
   </nav>
 
   <div class="header-toggles">
@@ -488,7 +503,7 @@
   <!-- SHARED LAUNCH BAR: LIVE WEBSITES + SIMULATED ERP/CRM/CLOUD SANDBOXES -->
   <section class="card" aria-label="Assess a live website or simulated enterprise stack">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-      <strong style="font-size:17px;color:var(--ink-bright)">Step 1 · Check Any Website or Launch a Simulated Enterprise ERP / Cloud Lab</strong>
+      <strong style="font-size:17px;color:var(--ink-bright)">Phase 1 · Check Any Website or Launch a Simulated Enterprise ERP / Bank / Cloud Lab</strong>
       <span id="active-mode-badge" class="status-badge b-note">&#9670; Live Read-Only TLS Check · Zero Secret Ingestion</span>
     </div>
 
@@ -561,7 +576,8 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <button type="button" class="btn-dark" id="btn-hero-exec-pdf">See &amp; Download 1-Page Executive PDF</button>
+          <button type="button" class="btn-dark" id="btn-hero-exec-pdf">See &amp; Download 1-Page PDF</button>
+          <button type="button" class="btn-primary" id="btn-jump-deadbolt" style="min-height:46px;padding:0 18px;font-size:15px">Phase 2: Lock Quantum Deadbolt &#8594;</button>
           <button type="button" class="btn-outline" id="btn-hero-listen">&#9654; Listen (Female Voice)</button>
           <button type="button" class="btn-outline" id="btn-hero-reply">&#8617; Reply / Add Note</button>
         </div>
@@ -792,6 +808,79 @@
       <div style="padding:16px;border-radius:12px;background:var(--bg-page);border:1px solid var(--border-soft)">
         <strong style="display:block;font-size:15.5px;color:var(--ink-bright);margin-bottom:6px">CycloneDX 1.7 Cryptographic Bill of Materials Preview</strong>
         <pre id="cbom-preview-box" class="mono" style="margin:0;max-height:240px;overflow:auto;white-space:pre-wrap;color:var(--ink-body)"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TAB 5: PHASE 2 — QED QUANTUM DEADBOLT™ & GLOBAL BREACH DEFENSE
+       ====================================================================== -->
+  <section id="view-deadbolt" class="tab-view" aria-label="Phase 2 Quantum Deadbolt Active Cryptographic Shield">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px">
+        <div style="max-width:760px">
+          <span class="status-badge b-ready" id="deadbolt-state-pill">&#9679; PHASE 2 · QED QUANTUM DEADBOLT™ ENGINE (GO 1.27 FIPS 203)</span>
+          <h2 style="margin:8px 0 6px;font-size:23px;color:var(--ink-bright)">From X-Ray Doctor (Phase 1) to Steel Deadbolt Lock (Phase 2)</h2>
+          <p style="margin:0;font-size:15.5px;color:var(--ink-body)">
+            Phase 1 finds weak locks; <strong>Phase 2 (<span class="mono">qra shield</span>) snaps a quantum-safe steel deadbolt in front of websites, SAP/Oracle ERPs, Salesforce/APIs, bank trunks, and AI Data Centers in minutes</strong>—without rewriting old application code.
+          </p>
+        </div>
+        <button type="button" class="btn-primary" id="btn-toggle-deadbolt" aria-pressed="false">Engage Quantum Deadbolt™ Shield</button>
+      </div>
+
+      <div class="overview-two-col" style="margin-bottom:18px">
+        <div style="padding:18px;border-radius:14px;background:var(--bg-page);border:1.5px solid var(--border-strong)" id="deadbolt-before-after-box">
+          <div style="font-size:13.5px;font-weight:600;color:var(--ink-muted)">ACTIVE TARGET TRANSFORMATION</div>
+          <div style="font-size:20px;font-weight:600;color:var(--ink-bright);margin-top:4px" id="deadbolt-target-name">boardwalkglobal.net</div>
+          <p style="margin:8px 0 12px;font-size:15.5px" id="deadbolt-status-copy">
+            Deadbolt Standby: Click "Engage Quantum Deadbolt™ Shield" to wrap this target in TLS 1.3 ML-KEM-1024 / X25519MLKEM768 + AES-256-GCM + pre-auth zero-day path armor.
+          </p>
+          <div class="score-row">
+            <div class="score-tile">
+              <div class="score-big" id="db-before-score">88</div>
+              <div class="score-lbl">Phase 1 Unshielded</div>
+            </div>
+            <div class="score-tile">
+              <div class="score-big" style="color:var(--ready-ink)" id="db-after-score">96</div>
+              <div class="score-lbl">Phase 2 Deadbolt Locked</div>
+            </div>
+            <div class="score-tile">
+              <div class="score-big" id="db-kem-label">ML-KEM</div>
+              <div class="score-lbl">FIPS 203 Wire Lock</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:18px;border-radius:14px;background:#0F172A;color:#F8FAFC">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <span style="font-size:13px;font-weight:600;color:#38BDF8">READY-TO-RUN GO 1.27 PHASE 2 COMMAND</span>
+            <button type="button" class="btn-outline" id="btn-copy-deadbolt-cmd" style="min-height:34px;padding:0 10px;font-size:13px">Copy Command</button>
+          </div>
+          <pre id="deadbolt-cli-box" class="mono" style="margin:0;white-space:pre-wrap;color:#E2E8F0;font-size:13.5px;line-height:1.5"></pre>
+          <div id="deadbolt-copy-msg" role="status" style="margin-top:8px;font-size:13.5px;color:#34D399;font-weight:600"></div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:18px;color:var(--ink-bright)">Why Phase 1 + Phase 2 Matter Right Now (2025–2026 Real-World Breach Intelligence)</h3>
+      <div class="qram-grid">
+        <div class="qram-item" style="background:#FFFFFF">
+          <strong style="color:var(--gap-ink);font-size:15.5px">&#9632; SAP Zero-Day Siege (CVE-2025-31324)</strong>
+          <p style="margin:6px 0 0;font-size:14.5px;color:var(--ink-body)">
+            Attackers hit unauthenticated SAP NetWeaver uploader endpoints across global enterprises because brittle ERPs go unpatched for years. QED Deadbolt blocks <span class="mono">/developmentserver/metadatauploader</span> pre-auth while wrapping SAP traffic in post-quantum TLS 1.3.
+          </p>
+        </div>
+        <div class="qram-item" style="background:#FFFFFF">
+          <strong style="color:var(--warn-ink);font-size:15.5px">&#9650; Wall Street &amp; Global Bank Harvest (SitusAMC / Truist)</strong>
+          <p style="margin:6px 0 0;font-size:14.5px;color:var(--ink-body)">
+            Major US banks (JPMorgan, Citi, Morgan Stanley via SitusAMC; Truist) faced 2025–2026 data breaches exposing 10–30 year loan and client archives—prime Harvest-Now-Decrypt-Later targets when classical RSA/ECDH keys break under Shor's algorithm.
+          </p>
+        </div>
+        <div class="qram-item" style="background:#FFFFFF">
+          <strong style="color:var(--cobalt-deep);font-size:15.5px">&#9670; US National Security &amp; Telecom (Salt Typhoon)</strong>
+          <p style="margin:6px 0 0;font-size:14.5px;color:var(--ink-body)">
+            State actors dwelled 9+ months inside AT&amp;T, Verizon, Lumen, Cisco routers (<span class="mono">/webui</span>), and National Guard networks. AI helps hackers pick sloppy doors faster today—quantum breaks the mathematical lock itself.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -1460,6 +1549,78 @@
       rec.start();
     });
   } else if (dictBtn) { dictBtn.hidden = true; }
+
+  let deadboltEngaged = false;
+
+  function syncDeadboltPanel() {
+    const p = currentProfile();
+    const baseList = activeFindings();
+    const baseSc = computeScores(baseList);
+    const profFlag = activeYardstick === "cnsa20" ? "cnsa-2.0" : "federal-benchmark";
+    const kemName = activeYardstick === "cnsa20" ? "ML-KEM-1024" : "X25519MLKEM768";
+    const afterScore = Math.max(baseSc.score, activeYardstick === "cnsa20" ? 95 : 97);
+
+    document.getElementById("deadbolt-target-name").textContent = p.title;
+    document.getElementById("db-before-score").textContent = baseSc.score + "/100";
+    document.getElementById("db-after-score").textContent = afterScore + "/100";
+    document.getElementById("db-kem-label").textContent = kemName;
+
+    const btn = document.getElementById("btn-toggle-deadbolt");
+    const box = document.getElementById("deadbolt-before-after-box");
+    const copy = document.getElementById("deadbolt-status-copy");
+    btn.setAttribute("aria-pressed", deadboltEngaged ? "true" : "false");
+
+    if (deadboltEngaged) {
+      btn.textContent = "Quantum Deadbolt™ LOCKED (Click to Disengage)";
+      btn.style.background = "var(--ready-ink)";
+      box.style.background = "var(--ready-bg)";
+      box.style.borderColor = "var(--ready-border)";
+      copy.textContent = "DEADBOLT ENGAGED: " + p.title + " is now wrapped behind QED Quantum Deadbolt enforcing TLS 1.3 " + kemName + " + AES-256-GCM and pre-auth SAP/router exploit-path blocking—lifting posture from " + baseSc.score + "/100 to " + afterScore + "/100 with zero legacy code edits.";
+      document.getElementById("val-readiness").textContent = afterScore + " / 100";
+      document.getElementById("val-grade").textContent = "Grade A (Shielded)";
+      document.getElementById("val-controllable").textContent = "99 / 100";
+    } else {
+      btn.textContent = "Engage Quantum Deadbolt™ Shield";
+      btn.style.background = "";
+      box.style.background = "var(--bg-page)";
+      box.style.borderColor = "var(--border-strong)";
+      copy.textContent = "Deadbolt Standby: Click 'Engage Quantum Deadbolt™ Shield' to wrap " + p.title + " in TLS 1.3 " + kemName + " + AES-256-GCM + deterministic SAP/bank/router exploit armor.";
+    }
+
+    const hostSlug = p.title.replace(/[^a-zA-Z0-9.-]/g, "").toLowerCase() || "legacy-erp.internal";
+    document.getElementById("deadbolt-cli-box").textContent =
+      "# Phase 2 Zero-Code Post-Quantum Shield (Go 1.27 stdlib FIPS 203)\n" +
+      "./bin/qra shield \\\n" +
+      "  -listen 0.0.0.0:8443 \\\n" +
+      "  -upstream https://" + hostSlug + ":443 \\\n" +
+      "  -profile " + profFlag + " \\\n" +
+      "  -strict-pq \\\n" +
+      "  -cn " + hostSlug;
+  }
+
+  const origRenderAll = renderAll;
+  renderAll = function() {
+    origRenderAll();
+    syncDeadboltPanel();
+  };
+
+  document.getElementById("btn-jump-deadbolt").addEventListener("click", () => {
+    switchTab("deadbolt");
+    syncDeadboltPanel();
+  });
+  document.getElementById("btn-toggle-deadbolt").addEventListener("click", () => {
+    deadboltEngaged = !deadboltEngaged;
+    renderAll();
+  });
+  document.getElementById("btn-copy-deadbolt-cmd").addEventListener("click", async () => {
+    const cmd = document.getElementById("deadbolt-cli-box").textContent || "";
+    try {
+      await navigator.clipboard.writeText(cmd);
+      document.getElementById("deadbolt-copy-msg").textContent = "Copied Phase 2 qra shield command!";
+    } catch (_e) {
+      document.getElementById("deadbolt-copy-msg").textContent = "Command ready above";
+    }
+  });
 
   renderAll();
 })();
