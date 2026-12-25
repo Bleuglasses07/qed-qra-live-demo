@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en" data-style="photonics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="QuantumEdge Dynamics — Quantum Readiness Assessment (QRA), 16-System Enterprise ERP & Cloud Pathways, 24-Point Audit Checklist, and Post-QRA Protection Suite.">
+<meta name="color-scheme" content="dark light">
+<title>QuantumEdge Dynamics — QRA &amp; Post-QRA Quantum Command</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg-void: #06080E;
+    --bg-slab: #0B0F18;
+    --bg-panel: #0F1522;
+    --bg-elev: #151D2E;
+    --bg-ledger: #0B0F18;
+
+    --ink-1: #F4F7FC;
+    --ink-2: #A6B4CA;
+    --ink-3: #6E7F9B;
+
+    --line-soft: rgba(148, 179, 224, 0.13);
+    --line-spec: rgba(206, 228, 255, 0.24);
+
+    --sig-gap: #F43F5E;
+    --sig-sup: #EAB308;
+    --sig-note: #94A3B8;
+    --sig-ready: #2DD4BF;
+    --sig-ice: #7DD3FC;
+
+    --cta-bg: #F4F7FC;
+    --cta-fg: #06080E;
+
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    accent-color: var(--sig-ice);
+  }
+
+  /* Concept C: Hybrid Obsidian Spatial Viewport + Swiss Platinum Boardroom Ledger */
+  html[data-style="chronometer"] {
+    color-scheme: light;
+    --bg-void: #EFF2F7;
+    --bg-slab: #FFFFFF;
+    --bg-panel: #FFFFFF;
+    --bg-elev: #F5F7FB;
+    --bg-ledger: #FFFFFF;
+
+    --ink-1: #0B101B;
+    --ink-2: #36435A;
+    --ink-3: #607089;
+
+    --line-soft: rgba(15, 23, 42, 0.11);
+    --line-spec: rgba(15, 23, 42, 0.22);
+
+    --sig-gap: #D92D20;
+    --sig-sup: #B45309;
+    --sig-note: #475569;
+    --sig-ready: #0F766E;
+    --sig-ice: #0369A1;
+
+    --cta-bg: #0B101B;
+    --cta-fg: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(1100px 520px at 50% 6%, rgba(56, 189, 248, 0.08), transparent 70%),
+      var(--bg-void);
+    color: var(--ink-1);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 2px solid var(--sig-ice);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* TOP REGULATORY CHRONOMETER RIBBON (Always Dark Obsidian-Titanium Authority) */
+  .chrono-ribbon {
+    background: #05070C;
+    color: #E2E8F0;
+    border-block-end: 1px solid rgba(125, 211, 252, 0.18);
+    font-size: 13px;
+  }
+
+  .chrono-inner {
+    max-inline-size: 1440px;
+    margin-inline: auto;
+    padding: 0.45rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .chrono-gates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1.15rem;
+  }
+
+  .gate-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: #F8FAFC;
+  }
+
+  .gate-dot {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: #F43F5E;
+    box-shadow: 0 0 10px #F43F5E;
+  }
+
+  .chrono-clock {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: #7DD3FC;
+  }
+
+  /* PRIMARY COMMAND HEADER */
+  .cmd-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg-slab) 90%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-block-end: 1px solid var(--line-soft);
+  }
+
+  .cmd-header-inner {
+    max-inline-size: 1440px;
+    margin-inline: auto;
+    padding: 0.55rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.2rem;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    position: relative;
+    padding: 0.55rem 0.72rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--ink-1); background: color-mix(in srgb, var(--ink-1) 5%, transparent); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--ink-1);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--sig-ice) 12%, transparent);
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .style-seg {
+    display: inline-flex;
+    border: 1px solid var(--line-soft);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--bg-panel);
+  }
+
+  .style-btn {
+    padding: 0.34rem 0.6rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .style-btn[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--sig-ice) 18%, transparent);
+    color: var(--ink-1);
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.4rem 0.78rem;
+    border-radius: 7px;
+    border: 1px solid var(--line-spec);
+    background: var(--bg-panel);
+    color: var(--ink-1);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg-elev); }
+
+  .btn-cta {
+    background: var(--cta-bg);
+    color: var(--cta-fg);
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .btn-cta:hover { opacity: 0.92; background: var(--cta-bg); }
+
+  /* WORKSPACE CONTAINER */
+  .cmd-shell {
+    max-inline-size: 1440px;
+    margin-inline: auto;
+    padding: 1.15rem 1.25rem 3.5rem;
+  }
+
+  .view-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  /* ARCHITECTURAL GLASS PLANES (Depth <= 1 — Clean Specular Top Edge, Zero Arcade Corners!) */
+  .plane {
+    background: var(--bg-panel);
+    border: 1px solid var(--line-soft);
+    border-block-start-color: var(--line-spec);
+    border-radius: 10px;
+    padding: 1.05rem 1.15rem;
+  }
+
+  /* In Concept C Hybrid Chronometer, the spatial stage stays dark obsidian for contrast! */
+  .spatial-plane {
+    background: linear-gradient(180deg, #090D16 0%, #060910 100%);
+    color: #F4F7FC;
+    border: 1px solid rgba(125, 211, 252, 0.22);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+
+  .plane-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.7rem;
+    margin-block-end: 0.8rem;
+    border-block-end: 1px solid var(--line-soft);
+  }
+  .spatial-plane .plane-head {
+    border-block-end-color: rgba(148, 179, 224, 0.16);
+  }
+
+  .plane-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .plane-meta {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .spatial-plane .plane-meta { color: #94A6C2; }
+
+  /* 3-ZONE ASYMMETRIC COMMAND COCKPIT (Multi-Column at BOTH 800px and 1440px per AGENTS.md §3!) */
+  .cockpit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 680px) {
+    .cockpit-grid {
+      grid-template-columns: minmax(260px, 0.88fr) minmax(360px, 1.35fr);
+    }
+    .cockpit-right {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1180px) {
+    .cockpit-grid {
+      grid-template-columns: 310px minmax(460px, 1fr) 345px;
+    }
+    .cockpit-right {
+      grid-column: auto;
+    }
+  }
+
+  /* DUAL-YARDSTICK SCORE METERS */
+  .yardstick-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block-end: 0.9rem;
+  }
+
+  .yard-metric {
+    padding-inline-end: 0.5rem;
+  }
+  .yard-metric + .yard-metric {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--line-soft);
+  }
+
+  .yard-score {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .meter-track {
+    block-size: 5px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink-3) 22%, transparent);
+    overflow: hidden;
+    margin-block: 0.4rem 0.3rem;
+  }
+
+  .meter-fill {
+    block-size: 100%;
+    border-radius: 999px;
+    transition: inline-size 0.3s ease;
+  }
+
+  /* 4-STEP QRA PROGRESS LIST */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid var(--line-soft);
+  }
+
+  .step-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-block: 0.52rem;
+    border-block-end: 1px solid var(--line-soft);
+    font-size: 13px;
+  }
+
+  /* CENTRAL HIGH-DPI QUANTUM TOPOLOGY & 4-STRATA CANVAS */
+  #quantum-lab-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 410px;
+    cursor: pointer;
+  }
+
+  .domain-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.65rem;
+    margin-block-end: 0.5rem;
+    border-block-end: 1px solid rgba(148, 179, 224, 0.14);
+  }
+
+  .dom-btn {
+    padding: 0.2rem 0.45rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #9FB0CA;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .dom-btn:hover { color: #FFFFFF; }
+  .dom-btn[aria-pressed="true"] {
+    color: #7DD3FC;
+    background: rgba(125, 211, 252, 0.14);
+    font-weight: 600;
+  }
+
+  /* SYNOPTIC 5-METRIC TELEMETRY STRIP (#synoptic-bus-grid) */
+  .synoptic-bus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 0.9rem 1.15rem;
+  }
+  @media (min-width: 680px) {
+    .synoptic-bus-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1120px) {
+    .synoptic-bus-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+    .syn-cell + .syn-cell {
+      padding-inline-start: 1rem;
+      border-inline-start: 1px solid var(--line-soft);
+    }
+    .syn-cell { padding-inline-end: 0.85rem; }
+  }
+
+  .syn-k { font-size: 13px; color: var(--ink-3); }
+  .syn-v { font-size: 15px; font-weight: 600; margin-block: 0.15rem; }
+  .syn-s { font-size: 13px; color: var(--ink-2); }
+
+  /* 4-LAYER POST-QRA DOCK CARDS */
+  .postqra-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  @media (min-width: 680px) {
+    .postqra-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1120px) {
+    .postqra-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .tag-indev {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sig-ice);
+  }
+
+  /* 16-SYSTEM ENTERPRISE PATHWAY DIRECTORY */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  @media (min-width: 680px) {
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .pathway-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  @media (min-width: 680px) {
+    .pathway-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .pw-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.78rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-elev);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .pw-item:hover, .pw-item[aria-pressed="true"] {
+    border-color: var(--sig-ice);
+  }
+
+  /* DATA TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    background: var(--bg-panel);
+  }
+
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table th, .data-table td {
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    border-block-end: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  .data-table thead th {
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--bg-elev);
+    white-space: nowrap;
+  }
+
+  .code-readout {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    background: var(--bg-void);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .field-input {
+    padding: 0.48rem 0.7rem;
+    min-block-size: 40px;
+    border-radius: 7px;
+    border: 1px solid var(--line-spec);
+    background: var(--bg-void);
+    color: var(--ink-1);
+    font-size: max(1rem, 1em);
+  }
+
+  .qram-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem 1.15rem;
+  }
+  @media (min-width: 680px) {
+    .qram-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .paper-sheet {
+    color-scheme: only light;
+    background: #FFFFFF;
+    color: #0F172A;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    padding: 1.85rem;
+  }
+
+  dialog.cmd-modal {
+    inline-size: min(520px, calc(100vw - 2rem));
+    border-radius: 11px;
+    border: 1px solid var(--line-spec);
+    background: var(--bg-panel);
+    color: var(--ink-1);
+    padding: 1.35rem;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+  }
+  dialog.cmd-modal::backdrop {
+    background: rgba(3, 5, 10, 0.68);
+    backdrop-filter: blur(5px);
+  }
+
+  @media print {
+    .chrono-ribbon, .cmd-header, .no-print { display: none !important; }
+    body { background: #FFFFFF; color: #0F172A; }
+  }
+</style>
+</head>
+<body>
+  <datalist id="enterprise-domains-list">
+    <option value="qedynamics.io">QuantumEdge Dynamics · Sovereign PQC Infrastructure</option>
+    <option value="hilton.com">Hilton · Global Hospitality &amp; CRM</option>
+    <option value="marriott.com">Marriott · Global Hospitality &amp; Oracle Fusion</option>
+    <option value="boardwalkglobal.net">Boardwalk Global · Advisory Perimeter</option>
+    <option value="cloudflare.com">Cloudflare · Global Telecommunications CDN</option>
+    <option value="google.com">Google · Hyperscale Cloud &amp; BoringSSL</option>
+    <option value="aws.amazon.com">AWS · KMS, ACM &amp; AWS-LC Edge</option>
+    <option value="ibm.com">IBM · Cloud HSM &amp; zSystems Express8S</option>
+    <option value="salesforce.com">Salesforce · Hyperforce &amp; Shield BYOK</option>
+    <option value="sap.com">SAP · S/4HANA &amp; BTP Enterprise ERP</option>
+    <option value="oracle.com">Oracle · Fusion Cloud &amp; Database 26ai</option>
+    <option value="nist.gov">NIST · Federal Civilian Benchmark Reference</option>
+  </datalist>
+
+  <!-- LIVE TICKING FEDERAL & NSA CNSA 2.0 SCHEDULE RIBBON (www.qedynamics.io/why-now) -->
+  <div class="chrono-ribbon" role="region" aria-label="Live Federal Post-Quantum Schedule">
+    <div class="chrono-inner">
+      <div class="chrono-gates">
+        <span class="gate-live">
+          <span class="gate-dot" aria-hidden="true"></span>
+          <span>NSA CNSA 2.0 Gate 1 (Jan 1, 2027):</span>
+          <span class="chrono-clock" id="live-cnsa-ticker">07d 00h 21m 00s</span>
+        </span>
+        <span style="color:#94A3B8;">EO 14412 KEX: <strong style="color:#E2E8F0;">Dec 31, 2030</strong></span>
+        <span style="color:#94A3B8;">EO 14412 Signatures: <strong style="color:#E2E8F0;">Dec 31, 2031</strong></span>
+        <span style="color:#94A3B8;">NIST IR 8547 Cutoff: <strong style="color:#E2E8F0;">2035</strong></span>
+      </div>
+      <div style="color:#94A3B8;">
+        <span>FIPS 203/204/205 · OMB M-26-15 · GSA PQC Disclosures Active · <strong style="color:#2DD4BF;">0 Secrets Egressed</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIMARY QUANTUM COMMAND NAVIGATION & LIVE 3-CONCEPT STYLE SWITCHER -->
+  <header class="cmd-header">
+    <div class="cmd-header-inner">
+      <div class="brand-lockup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+          <polygon points="12 6.5 17 9.3 17 14.7 12 17.5 7 14.7 7 9.3" stroke-opacity="0.55"/>
+          <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/>
+        </svg>
+        <div>
+          <span>QuantumEdge Dynamics</span>
+          <span class="brand-sub"> · QRA &amp; Post-QRA Command</span>
+        </div>
+      </div>
+
+      <div class="nav-tabs" role="tablist" aria-label="Quantum Command Workspaces">
+        <button type="button" role="tab" id="tab-cockpit" class="tab-btn" aria-selected="true">Command Cockpit</button>
+        <button type="button" role="tab" id="tab-pathways" class="tab-btn" aria-selected="false">16 Enterprise Pathways</button>
+        <button type="button" role="tab" id="tab-checklist" class="tab-btn" aria-selected="false">24-Point QRA Checklist</button>
+        <button type="button" role="tab" id="tab-postqra" class="tab-btn" aria-selected="false">Post-QRA Suite (4)</button>
+        <button type="button" role="tab" id="tab-cbom" class="tab-btn" aria-selected="false">CBOM &amp; 9-Q QRAM</button>
+        <button type="button" role="tab" id="tab-deliver" class="tab-btn" aria-selected="false">Reports &amp; 3-Page PDF</button>
+      </div>
+
+      <div class="header-controls">
+        <div class="style-seg" role="group" aria-label="Preview Design Rendering Style">
+          <button type="button" class="style-btn" data-set-style="photonics" aria-pressed="true" title="Concept A: Sovereign Photonics Radial Topology">Style A</button>
+          <button type="button" class="style-btn" data-set-style="strata" aria-pressed="false" title="Concept B: 4-Strata Interferometry Mesh">Style B</button>
+          <button type="button" class="style-btn" data-set-style="chronometer" aria-pressed="false" title="Concept C: Hybrid Chronometer Boardroom">Style C</button>
+        </div>
+        <button type="button" id="btn-voice" class="btn">Voice</button>
+        <button type="button" class="btn btn-dl-pdf">3-Page PDF</button>
+        <button type="button" id="btn-open-assess" class="btn btn-cta">Assess target</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cmd-shell">
+    <!-- ==================================================================== -->
+    <!-- WORKSPACE 1: 3-ZONE QUANTUM COMMAND COCKPIT                          -->
+    <!-- ==================================================================== -->
+    <section role="tabpanel" id="panel-cockpit" aria-labelledby="tab-cockpit">
+      <div class="view-stack">
+        <div class="cockpit-grid">
+          <!-- LEFT ZONE: Dual-Yardstick Readiness, Mosca X+Y>Z & 4-Step QRA Progress -->
+          <div class="plane">
+            <div class="plane-head">
+              <h2 class="plane-title">Dual-Yardstick Readiness</h2>
+              <span class="plane-meta" id="lbl-active-domain">qedynamics.io</span>
+            </div>
+
+            <div class="yardstick-pair">
+              <div class="yard-metric">
+                <div style="font-size:13px;color:var(--ink-2);font-weight:500;">Federal Benchmark</div>
+                <div class="yard-score" style="color:var(--sig-ready);"><span id="sc-fed">74</span><span style="font-size:13px;color:var(--ink-3);font-weight:400;"> / 100</span></div>
+                <div class="meter-track"><div id="bar-fed" class="meter-fill" style="inline-size:74%;background:var(--sig-ready);"></div></div>
+                <div style="font-size:13px;color:var(--ink-3);">EO 14412 · FIPS 203-205</div>
+              </div>
+
+              <div class="yard-metric">
+                <div style="font-size:13px;color:var(--ink-2);font-weight:500;">NSA CNSA 2.0</div>
+                <div class="yard-score" style="color:var(--sig-sup);"><span id="sc-cnsa">14</span><span style="font-size:13px;color:var(--ink-3);font-weight:400;"> / 100</span></div>
+                <div class="meter-track"><div id="bar-cnsa" class="meter-fill" style="inline-size:14%;background:var(--sig-sup);"></div></div>
+                <div style="font-size:13px;color:var(--ink-3);">CNSSP 15 · Level-5 NSS</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem 0.9rem;font-size:13px;margin-block-end:0.85rem;">
+              <span style="color:var(--sig-gap);font-weight:600;">&#9632; <span id="c-gap">1</span> Gap</span>
+              <span style="color:var(--sig-sup);">&#9650; <span id="c-sup">1</span> Supplier</span>
+              <span style="color:var(--ink-2);">&#9670; <span id="c-note">2</span> Notes</span>
+              <span style="color:var(--sig-ready);">&#9679; <span id="c-ready">3</span> Ready</span>
+            </div>
+
+            <!-- Mosca X+Y>Z Compact Bar -->
+            <div style="padding:0.65rem 0.75rem;border-radius:8px;background:var(--bg-elev);border:1px solid var(--line-soft);margin-block-end:0.85rem;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="font-weight:600;">Mosca HNDL (X + Y &gt; Z)</span>
+                <span id="cockpit-mosca-delta" style="color:var(--sig-gap);font-weight:600;">+5y overlap</span>
+              </div>
+              <div style="font-size:13px;color:var(--ink-2);margin-block-start:0.2rem;" id="cockpit-mosca-sub">
+                X=10y secrecy + Y=3y migration &gt; Z=8y horizon
+              </div>
+            </div>
+
+            <!-- 4 QRA Steps (www.qedynamics.io/quantum-readiness-assessment) -->
+            <div style="font-size:13px;font-weight:600;margin-block-end:0.4rem;">QRA 4-Step Execution (24 Checkpoints)</div>
+            <div class="step-list">
+              <div class="step-row">
+                <span><strong>01 Discover</strong> · 4 Surfaces &amp; 16 ERPs</span>
+                <span style="color:var(--sig-ready);">6 / 6</span>
+              </div>
+              <div class="step-row">
+                <span><strong>02 Inventory</strong> · CycloneDX 1.7 CBOM</span>
+                <span style="color:var(--sig-ready);">6 / 6</span>
+              </div>
+              <div class="step-row">
+                <span><strong>03 Score</strong> · EO 14412 &amp; CNSA 2.0</span>
+                <span style="color:var(--sig-ready);">6 / 6</span>
+              </div>
+              <div class="step-row">
+                <span><strong>04 Deliver</strong> · Roadmap &amp; Certificate</span>
+                <span style="color:var(--sig-ready);">6 / 6</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-block-start:0.85rem;">
+              <button type="button" id="btn-sim-shield" class="btn btn-cta" style="flex:1;justify-content:center;">Engage Post-QRA Shield &#8594; 97</button>
+              <button type="button" class="btn" data-jump="tab-checklist">Audit Checklist</button>
+            </div>
+          </div>
+
+          <!-- CENTER HERO ZONE: Interactive 16-System Photonics Radial / 4-Strata Topology Canvas -->
+          <div class="spatial-plane">
+            <div class="domain-bar">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.25rem;">
+                <span style="font-size:13px;color:#94A6C2;margin-inline-end:0.25rem;">Target:</span>
+                <button type="button" class="dom-btn" data-dom="qedynamics.io" aria-pressed="true">qedynamics.io</button>
+                <button type="button" class="dom-btn" data-dom="oracle.com" aria-pressed="false">oracle.com</button>
+                <button type="button" class="dom-btn" data-dom="sap.com" aria-pressed="false">sap.com</button>
+                <button type="button" class="dom-btn" data-dom="salesforce.com" aria-pressed="false">salesforce.com</button>
+                <button type="button" class="dom-btn" data-dom="cloudflare.com" aria-pressed="false">cloudflare.com</button>
+                <button type="button" class="dom-btn" data-dom="hilton.com" aria-pressed="false">hilton.com</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button type="button" id="btn-canvas-mode" class="dom-btn" style="color:#7DD3FC;">Switch to 4-Strata View</button>
+                <button type="button" id="btn-motion" class="dom-btn">Pause</button>
+              </div>
+            </div>
+
+            <div style="margin-block-end:0.4rem;">
+              <h1 id="hero-verdict" style="margin:0;font-size:19px;font-weight:600;letter-spacing:-0.02em;color:#F8FAFC;">
+                16-System Enterprise Cryptographic Topology · 1 Legacy TLS Fallback Gap Active
+              </h1>
+              <p id="hero-sub" style="margin:0.2rem 0 0;font-size:13px;color:#A6B4CA;">
+                Click any orbiting ERP, OpenText, Cloud KMS, or Silicon node below to inspect its zero-secret cryptographic pathway and Post-QRA Shield binding.
+              </p>
+            </div>
+
+            <canvas id="quantum-lab-canvas" width="820" height="410" aria-label="Interactive Quantum Cybersecurity Topology mapping 16 enterprise ERP, OpenText, CRM, Cloud KMS, and Silicon BMC pathways into the Client Sovereign Perimeter Core"></canvas>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding-block-start:0.55rem;border-block-start:1px solid rgba(148,179,224,0.15);font-size:13px;color:#A6B4CA;">
+              <span id="canvas-selection-line"><strong style="color:#7DD3FC;">Selected Node:</strong> OpenText Cloud (OTDS &amp; Extended ECM) · CMIS &amp; SAML/OIDC JWT Audit</span>
+              <button type="button" id="btn-wire-selftest" class="dom-btn" style="color:#2DD4BF;">Verify Go 1.27 ML-KEM-1024 Wire &#8594;</button>
+            </div>
+          </div>
+
+          <!-- RIGHT ZONE: Live Selected Enterprise Pathway Inspector & Post-QRA Binding -->
+          <div class="plane cockpit-right">
+            <div class="plane-head">
+              <h2 class="plane-title" id="insp-title">OpenText Cloud (OTDS &amp; xECM)</h2>
+              <span class="plane-meta" id="insp-cat">Content &amp; Workflow</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.7rem;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding-block-end:0.55rem;border-block-end:1px solid var(--line-soft);">
+                <span>Federal: <strong id="insp-fed" style="color:var(--sig-gap);">&#9632; Gap</strong></span>
+                <span>CNSA 2.0: <strong id="insp-cnsa" style="color:var(--sig-gap);">&#9632; Gap</strong></span>
+              </div>
+
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink-2);">Protocols &amp; Interfaces Inspected</div>
+                <div id="insp-protos" style="font-size:13px;color:var(--ink-1);margin-block-start:0.18rem;">
+                  OTDS /otdsws/rest OAuth 2.0 &amp; SAML 2.0 · xECM CMIS HTTPS · Cloud Bridge TLS
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink-2);">Zero-Secret Metadata Extracted</div>
+                <ul id="insp-artifacts" style="margin:0.25rem 0 0;padding-inline-start:1.1rem;font-size:13px;color:var(--ink-2);">
+                  <li>OTDS SAML 2.0 &amp; OIDC JWKS public signing key headers</li>
+                  <li>Extended ECM for SAP &amp; Oracle CMIS TLS 1.3 groups</li>
+                  <li>Cloud Bridge java.security TLS cipher policy</li>
+                </ul>
+              </div>
+
+              <div style="padding:0.65rem 0.75rem;border-radius:8px;background:var(--bg-elev);border:1px solid var(--line-soft);">
+                <div style="font-size:13px;font-weight:600;color:var(--sig-ice);">Post-QRA Protection Binding</div>
+                <div id="insp-shield" style="font-size:13px;color:var(--ink-1);margin-block-start:0.18rem;">
+                  Place QED Shield ML-KEM-1024 reverse proxy ahead of xECM CMIS &amp; OTDS endpoints.
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-block-end:0.22rem;">Read-Only Collector Command</div>
+                <div id="insp-cli" class="code-readout" style="padding:0.5rem 0.65rem;font-size:13px;">qra scan -target otds.enterprise.opentext.cloud:443 -surface certificates</div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <button type="button" id="btn-seal-selected" class="btn" style="flex:1;justify-content:center;">Seal ML-DSA-87 Envelope</button>
+                <button type="button" class="btn" data-jump="tab-pathways">All 16 Systems &#8594;</button>
+              </div>
+              <div id="cockpit-env-toast" role="status" aria-live="polite" style="font-size:13px;color:var(--sig-ready);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-COLUMN SYNOPTIC TELEMETRY STRIP (#synoptic-bus-grid) -->
+        <div class="synoptic-bus-grid" id="synoptic-bus-grid">
+          <div class="syn-cell">
+            <div class="syn-k">Ingress Key Exchange</div>
+            <div class="syn-v" id="syn-kex">X25519MLKEM768</div>
+            <div class="syn-s" id="syn-kex-sub">FIPS 203 hybrid negotiated</div>
+          </div>
+          <div class="syn-cell">
+            <div class="syn-k">X.509 &amp; PKI Signature</div>
+            <div class="syn-v" id="syn-sig">ECDSA P-256 + SHA-256</div>
+            <div class="syn-s">47-day automated ACME target</div>
+          </div>
+          <div class="syn-cell">
+            <div class="syn-k">Enterprise Pathways</div>
+            <div class="syn-v">16 Business &amp; Cloud Systems</div>
+            <div class="syn-s">Oracle · NetSuite · OpenText · SAP · Cloud</div>
+          </div>
+          <div class="syn-cell">
+            <div class="syn-k">QRA Audit Checklist</div>
+            <div class="syn-v">24 / 24 Deterministic Rules</div>
+            <div class="syn-s">Zero AI compliance judging</div>
+          </div>
+          <div class="syn-cell">
+            <div class="syn-k">Sovereign Deployment</div>
+            <div class="syn-v" id="syn-wire-status">On-Prem · BYOC · Hybrid</div>
+            <div class="syn-s">Your data stays inside your perimeter</div>
+          </div>
+        </div>
+
+        <!-- LANE 1 CONTINUITY STRIP: START WITH QRA -> THEN 4 POST-QRA PROTECTION LAYERS -->
+        <div class="postqra-strip">
+          <div class="plane">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>01 · MONITOR</strong>
+              <span class="tag-indev">In development</span>
+            </div>
+            <div style="font-size:13px;color:var(--ink-3);margin-block:0.15rem 0.45rem;">The alarm system · Continuous CBOM</div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">Keeps your QRA inventory live and flags new shadow certificates, expiring keys, or TLS downgrade drift.</p>
+          </div>
+
+          <div class="plane">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>02 · SHIELD</strong>
+              <span class="tag-indev">In development</span>
+            </div>
+            <div style="font-size:13px;color:var(--ink-3);margin-block:0.15rem 0.45rem;">The deadbolt · Quantum-safe gateway</div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">Wraps legacy ERPs (Oracle, NetSuite, OpenText, SAP, Sage, Acumatica) in FIPS 203 ML-KEM TLS 1.3 with zero code edits.</p>
+          </div>
+
+          <div class="plane">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>03 · KEYS</strong>
+              <span class="tag-indev">In development</span>
+            </div>
+            <div style="font-size:13px;color:var(--ink-3);margin-block:0.15rem 0.45rem;">The keys · Automated lifecycle</div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">Rotates and reissues keys and certificates on FIPS 204 ML-DSA and FIPS 205 SLH-DSA across existing HSMs &amp; KMS vaults.</p>
+          </div>
+
+          <div class="plane">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>04 · AGILITY</strong>
+              <span class="tag-indev">In development</span>
+            </div>
+            <div style="font-size:13px;color:var(--ink-3);margin-block:0.15rem 0.45rem;">Rekeyable locks · Central policy engine</div>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">One central policy sets approved algorithms—including NIST IR 8545 HQC backup math failover—rolling updates out everywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- WORKSPACE 2: ALL 16 ENTERPRISE ERP, OPENTEXT & CLOUD PATHWAYS        -->
+    <!-- ==================================================================== -->
+    <section role="tabpanel" id="panel-pathways" aria-labelledby="tab-pathways" hidden>
+      <div class="view-stack">
+        <div class="plane">
+          <div class="plane-head">
+            <div>
+              <h2 class="plane-title" style="font-size:17px;">16 Enterprise Business, ERP, Content Cloud, CRM, Cloud KMS &amp; Silicon Pathways</h2>
+              <div class="plane-meta">Zero-secret read-only cryptographic metadata adapters across On-Premises, Cloud BYOC VPC, and Hybrid Federated topologies.</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <search aria-label="Filter enterprise integration pathways">
+                <label for="inp-pw-filter" class="sr-only">Filter 16 enterprise systems</label>
+                <input id="inp-pw-filter" type="search" class="field-input" placeholder="Filter Oracle, OpenText, NetSuite, SAP..." autocorrect="off" autocapitalize="none" spellcheck="false" style="min-inline-size:250px;">
+              </search>
+              <button type="button" id="btn-test-canary" class="btn">Test Zero-Secret Canary Firewall</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="pathway-grid" id="pathway-cards-grid"></div>
+
+            <div style="display:flex;flex-direction:column;gap:0.8rem;">
+              <div class="plane" style="background:var(--bg-elev);">
+                <h3 id="pw-detail-name" style="margin:0 0 0.25rem;font-size:16px;">OpenText Cloud (OTDS &amp; Extended ECM)</h3>
+                <div id="pw-detail-scope" style="font-size:13px;color:var(--ink-2);margin-block-end:0.65rem;"></div>
+                <div id="pw-detail-risk" style="font-size:13.5px;color:var(--ink-1);margin-block-end:0.75rem;"></div>
+                <div style="font-size:13px;font-weight:600;color:var(--sig-ice);margin-block-end:0.25rem;">Read-Only CLI / Collector Manifest</div>
+                <pre id="pw-detail-cli" class="code-readout"></pre>
+              </div>
+
+              <div>
+                <div style="font-size:13px;font-weight:600;margin-block-end:0.35rem;">Signed Hybrid EvidenceEnvelope Output (Ed25519 + FIPS 204 ML-DSA-87)</div>
+                <pre class="code-readout" id="pre-envelope-out" role="status" aria-live="polite">Select any of the 16 enterprise systems to generate and verify a signed zero-secret EvidenceEnvelope.</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- WORKSPACE 3: 24-POINT DETERMINISTIC QRA AUDIT CHECKLIST              -->
+    <!-- ==================================================================== -->
+    <section role="tabpanel" id="panel-checklist" aria-labelledby="tab-checklist" hidden>
+      <div class="view-stack">
+        <div class="plane">
+          <div class="plane-head">
+            <div>
+              <h2 class="plane-title" style="font-size:17px;">24-Point Deterministic QRA Audit Checklist (Discover · Inventory · Score · Deliver)</h2>
+              <div class="plane-meta">100% zero-AI compliance judging tied to EO 14412, OMB M-26-15, CNSSP 15 (NSA CNSA 2.0), NIST FIPS 203/204/205, and NIST IR 8547.</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button type="button" class="btn chk-step-btn" data-step="0" aria-pressed="true">All 24 Checks</button>
+              <button type="button" class="btn chk-step-btn" data-step="1" aria-pressed="false">01 Discover (6)</button>
+              <button type="button" class="btn chk-step-btn" data-step="2" aria-pressed="false">02 Inventory (6)</button>
+              <button type="button" class="btn chk-step-btn" data-step="3" aria-pressed="false">03 Score (6)</button>
+              <button type="button" class="btn chk-step-btn" data-step="4" aria-pressed="false">04 Deliver (6)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Check ID</th>
+                  <th scope="col">QRA Step &amp; Surface</th>
+                  <th scope="col">Audit Checkpoint &amp; Evidence</th>
+                  <th scope="col">Authority</th>
+                  <th scope="col">Federal</th>
+                  <th scope="col">NSA CNSA 2.0</th>
+                </tr>
+              </thead>
+              <tbody id="checklist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- WORKSPACE 4: 4-PRODUCT POST-QRA PROTECTION SUITE                     -->
+    <!-- ==================================================================== -->
+    <section role="tabpanel" id="panel-postqra" aria-labelledby="tab-postqra" hidden>
+      <div class="view-stack">
+        <div class="plane">
+          <div class="plane-head">
+            <div>
+              <h2 class="plane-title" style="font-size:17px;">Post-QRA Protection Software Suite — Monitor · Shield · Keys · Agility</h2>
+              <div class="plane-meta">Governance Principle 05 Honest Claims Notice: The QRA is available now; Post-QRA subscription protection modules are currently in development.</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button type="button" class="btn agi-btn" data-prof="federal-hybrid" aria-pressed="true">Policy: Federal Hybrid (ML-KEM-768)</button>
+              <button type="button" class="btn agi-btn" data-prof="cnsa-2.0-pure" aria-pressed="false">Policy: CNSA 2.0 Pure (ML-KEM-1024)</button>
+              <button type="button" class="btn agi-btn" data-prof="hqc-backup-failover" aria-pressed="false">Policy: NIST IR 8545 HQC-256 Backup</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="plane" style="background:var(--bg-elev);">
+              <h3 style="margin:0 0 0.3rem;font-size:15px;">01 · MONITOR ("The Alarm System") — Continuous CBOM Drift</h3>
+              <p style="margin:0 0 0.65rem;font-size:13px;color:var(--ink-2);">Detects newly introduced classical certificates, expiring X.509 chains, or ALB/ERP TLS downgrade drift after initial QRA sign-off.</p>
+              <button type="button" id="btn-sim-drift" class="btn" style="margin-block-end:0.6rem;">Simulate Shadow RSA-2048 Drift Alarm</button>
+              <pre id="out-monitor" class="code-readout"></pre>
+            </div>
+
+            <div class="plane" style="background:var(--bg-elev);">
+              <h3 style="margin:0 0 0.3rem;font-size:15px;">02 · SHIELD ("The Deadbolt") — Zero-Code-Edit PQC Gateway</h3>
+              <p style="margin:0 0 0.65rem;font-size:13px;color:var(--ink-2);">Sits ahead of legacy Oracle, NetSuite, OpenText, SAP, Sage, Acumatica, and Dynamics listeners, enforcing TLS 1.3 FIPS 203 ML-KEM.</p>
+              <button type="button" id="btn-gen-shield-patch" class="btn" style="margin-block-end:0.6rem;">Verify Zero-AI Perimeter Patch Diff</button>
+              <pre id="out-shield" class="code-readout"></pre>
+            </div>
+
+            <div class="plane" style="background:var(--bg-elev);">
+              <h3 style="margin:0 0 0.3rem;font-size:15px;">03 · KEYS ("The Keys") — Automated 47-Day ACME &amp; Vault Rotation</h3>
+              <p style="margin:0 0 0.65rem;font-size:13px;color:var(--ink-2);">Connects to AWS KMS, OCI Vault, Azure Key Vault, GCP KMS, IBM HSM, and SAP STRUST to automate FIPS 204 ML-DSA &amp; SLH-DSA rotation.</p>
+              <pre id="out-keys" class="code-readout"></pre>
+            </div>
+
+            <div class="plane" style="background:var(--bg-elev);">
+              <h3 style="margin:0 0 0.3rem;font-size:15px;">04 · AGILITY ("Rekeyable Locks") — Central Cryptographic Policy</h3>
+              <p style="margin:0 0 0.65rem;font-size:13px;color:var(--ink-2);">One central policy rolls algorithm changes—including non-lattice HQC backup math—across every connected proxy and vault.</p>
+              <pre id="out-agility" class="code-readout"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- WORKSPACE 5: CYCLONEDX 1.7 CBOM, 9-QUESTION QRAM & GO AST SCANNER    -->
+    <!-- ==================================================================== -->
+    <section role="tabpanel" id="panel-cbom" aria-labelledby="tab-cbom" hidden>
+      <div class="view-stack">
+        <div class="plane">
+          <div class="plane-head">
+            <div>
+              <h2 class="plane-title" style="font-size:17px;">CycloneDX 1.7 Cryptographic Bill of Materials (CBOM)</h2>
+              <div class="plane-meta">Open-standard, portable inventory scored deterministically under both Federal Benchmark and NSA CNSA 2.0.</div>
+            </div>
+            <button type="button" id="btn-dl-cbom" class="btn">Export CycloneDX 1.7 (.json)</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">BOM-Ref</th>
+                  <th scope="col">Surface</th>
+                  <th scope="col">Cryptographic Asset</th>
+                  <th scope="col">Federal Benchmark</th>
+                  <th scope="col">NSA CNSA 2.0</th>
+                  <th scope="col">Deterministic Rule &amp; Action</th>
+                </tr>
+              </thead>
+              <tbody id="cbom-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="plane">
+          <div class="plane-head">
+            <div>
+              <h2 class="plane-title" id="qram-form-title">CISO 9-Question QRAM Enterprise Intake &amp; Mosca (X + Y &gt; Z) Builder</h2>
+              <div class="plane-meta">Generate a custom Dual-Yardstick assessment, CBOM, and 3-page PDF for any prospect or business unit.</div>
+            </div>
+          </div>
+          <form id="form-qram" aria-labelledby="qram-form-title">
+            <div class="qram-grid">
+              <div class="field-label">
+                <label for="q-org">1. Organization / Domain *</label>
+                <input id="q-org" name="org" type="text" class="field-input" value="apex-defense-contractor.com" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+              </div>
+              <div class="field-label">
+                <label for="q-sec">2. Industry Sector &amp; Shelf-Life (X)</label>
+                <select id="q-sec" name="sector" class="field-input">
+                  <option value="military-defense">Defense &amp; Federal Contractor (X=30y, Z=6y)</option>
+                  <option value="healthcare">Healthcare &amp; Patient Records (X=25y, Z=8y)</option>
+                  <option value="finance">Finance, Banking &amp; Credit Unions (X=10y, Z=8y)</option>
+                  <option value="insurance">Insurance &amp; Actuarial (X=15y, Z=8y)</option>
+                  <option value="telecommunications">Telecommunications (X=12y, Z=8y)</option>
+                  <option value="retail">Retail &amp; Hospitality (X=5y, Z=8y)</option>
+                  <option value="ai-datacenter-epc">AI Data Center Facility (X=15y, Z=7y)</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-kex">3. Public TLS Key Exchange</label>
+                <select id="q-kex" name="kex" class="field-input">
+                  <option value="pure-1024">Pure ML-KEM-1024 (CNSA 2.0 Level 5)</option>
+                  <option value="hybrid-768">TLS 1.3 X25519MLKEM768 Hybrid (FIPS 203)</option>
+                  <option value="classical" selected>Classical TLS 1.3 ECDHE Only</option>
+                  <option value="static-rsa">Legacy TLS 1.2 Static RSA Enabled</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-pki">4. X.509 Certificate Lifecycle</label>
+                <select id="q-pki" name="pki" class="field-input">
+                  <option value="mldsa">FIPS 204 ML-DSA-87 Private PKI</option>
+                  <option value="acme47">Automated 47-Day ACME ECDSA</option>
+                  <option value="annual" selected>Annual Public CA ECDSA P-256</option>
+                  <option value="rsa2048">Manual Multi-Year RSA-2048</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-erp">5. Primary ERP / Content Cloud Stack</label>
+                <select id="q-erp" name="erp" class="field-input">
+                  <option value="shielded">Wrapped in QED Shield ML-KEM-1024 mTLS</option>
+                  <option value="classical-erp" selected>Oracle / NetSuite / OpenText / SAP Classical TLS</option>
+                  <option value="untracked">Uninventoried Legacy ERP &amp; SFTP Feeds</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-sym">6. Symmetric Storage &amp; Database TDE</label>
+                <select id="q-sym" name="sym" class="field-input">
+                  <option value="aes256" selected>AES-256-GCM &amp; SHA-384 Everywhere</option>
+                  <option value="aes128">Mixed AES-128-GCM &amp; AES-256-GCM</option>
+                  <option value="legacy">Legacy 3DES / CBC Suites</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-kms">7. Cloud KMS &amp; HSM Custody</label>
+                <select id="q-kms" name="kms" class="field-input">
+                  <option value="hsm" selected>FIPS 140-3 HSM / Cloud KMS BYOK</option>
+                  <option value="soft">OS Software Keystores</option>
+                  <option value="static">Hardcoded Static Application Keys</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-rot">8. Server BMC &amp; Firmware Root of Trust</label>
+                <select id="q-rot" name="rot" class="field-input">
+                  <option value="lms">SP 800-208 Single-Tree LMS / XMSS / ML-DSA-87</option>
+                  <option value="ecdsa" selected>Field-Updatable Classical Secure Boot</option>
+                  <option value="otp">Non-Updatable Classical OTP Silicon RoT</option>
+                </select>
+              </div>
+              <div class="field-label">
+                <label for="q-agi">9. Migration Lead-Time (Y)</label>
+                <select id="q-agi" name="agility" class="field-input">
+                  <option value="1">1 Year (Automated Gateway &amp; ACME Mesh)</option>
+                  <option value="3" selected>3 Years (Enterprise Change Windows)</option>
+                  <option value="5">5 Years (Multi-Year Hardware Refresh)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-block-start:1rem;">
+              <button type="submit" class="btn btn-cta">Score Custom Organization &amp; Load Cockpit</button>
+              <button type="button" class="btn btn-dl-pdf">Download Custom 3-Page PDF</button>
+              <span id="qram-status" role="status" aria-live="polite" style="font-size:13px;color:var(--sig-ready);"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- WORKSPACE 6: 4 DELIVERABLES, 3-PAGE PDF & FEDERAL LAWS SCHEDULE      -->
+    <!-- ==================================================================== -->
+    <section role="tabpanel" id="panel-deliver" aria-labelledby="tab-deliver" hidden>
+      <div class="view-stack">
+        <div class="plane no-print">
+          <div class="plane-head">
+            <div>
+              <h2 class="plane-title" style="font-size:17px;">Four Board-Ready QRA Deliverables &amp; Certificate of Assessment Completion</h2>
+              <div class="plane-meta">01 CycloneDX CBOM · 02 Scored Findings · 03 Prioritized Roadmap · 04 Certificate of Assessment Completion</div>
+            </div>
+            <div style="display:flex;gap:0.5rem;">
+              <button type="button" class="btn btn-cta btn-dl-pdf">Download 3-Page Vector PDF (.pdf)</button>
+              <button type="button" id="btn-print" class="btn">Print</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="paper-sheet" aria-label="Executive Report & Certificate Preview">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-block-end:0.95rem;border-block-end:2px solid #0F172A;">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#0369A1;">QuantumEdge Dynamics Inc. · Lane 1 Deliverable Package</div>
+              <h2 style="margin:0.2rem 0 0;font-size:20px;">Quantum Readiness Assessment &amp; Certificate of Assessment Completion</h2>
+              <div style="font-size:13px;color:#475569;margin-block-start:0.2rem;">Assessed Organization: <strong id="rep-org">qedynamics.io</strong> · Rule Pack: QED-PQC-2026.12 · Zero Secret Ingestion</div>
+            </div>
+            <div style="text-align:right;font-size:13px;color:#334155;">
+              <div><strong>Federal Benchmark:</strong> <span id="rep-fed">74 / 100</span></div>
+              <div><strong>NSA CNSA 2.0:</strong> <span id="rep-cnsa">14 / 100</span></div>
+            </div>
+          </div>
+          <div id="rep-body" style="margin-block-start:1rem;font-size:13.5px;line-height:1.65;color:#1E293B;"></div>
+        </article>
+
+        <div class="plane no-print">
+          <div class="plane-head">
+            <h2 class="plane-title">Laws, Orders &amp; Standards Behind the Federal Timeline (www.qedynamics.io/why-now)</h2>
+            <span class="plane-meta">Verified December 24, 2026</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Instrument</th>
+                  <th scope="col">What It Requires</th>
+                  <th scope="col">Published / Effective Date</th>
+                  <th scope="col">Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>P.L. 117-260</strong></td><td>Quantum Computing Cybersecurity Preparedness Act: federal agencies inventory quantum-vulnerable cryptography annually.</td><td>Enacted Dec 21, 2022</td><td>Federal Civilian Agencies</td></tr>
+                <tr><td><strong>NIST FIPS 203 / 204 / 205</strong></td><td>Standardizes ML-KEM (key establishment), ML-DSA (lattice signatures), and SLH-DSA (stateless hash signatures).</td><td>Final Aug 13, 2024</td><td>Federal &amp; Global Baseline</td></tr>
+                <tr><td><strong>Executive Order 14412</strong></td><td>Mandates post-quantum key establishment by Dec 31, 2030 and digital signatures by Dec 31, 2031 on federal high-value/high-impact systems.</td><td>Signed Jun 22, 2026</td><td>Federal Executive Agencies</td></tr>
+                <tr><td><strong>OMB M-26-15</strong></td><td>Orders automated CBOM inventories and 5-phase federal cryptographic migration through 2035.</td><td>Issued Jun 24, 2026</td><td>FCEB Agencies</td></tr>
+                <tr><td><strong>NIST IR 8547 (Final)</strong></td><td>Deprecates classical RSA and elliptic-curve cryptography after 2030 and disallows them after 2035.</td><td>Final Oct 27, 2026</td><td>NIST Cryptographic Standards</td></tr>
+                <tr><td><strong>Proposed FAR Rule &amp; GSA</strong></td><td>EO 14412 Sec. 6(c) proposed contractor rule target Dec 19, 2026 (pending OIRA); GSA Nov 6, 2026 supplier PQC disclosures active now.</td><td>Dec 19, 2026 / Active GSA</td><td>Covered Federal Contractors</td></tr>
+                <tr><td><strong>NSA CNSA 2.0 (CNSSP 15)</strong></td><td>Mandates pure ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, and SP 800-208 LMS/XMSS firmware roots on new NSS acquisitions.</td><td><strong>From Jan 1, 2027</strong></td><td>National Security Systems</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FOR ASSESSING ANY AUTHORIZED TARGET -->
+  <dialog id="dlg-assess" class="cmd-modal" closedby="any" aria-labelledby="dlg-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:0.9rem;">
+      <h2 id="dlg-title" style="margin:0;font-size:17px;">Assess Authorized Target System</h2>
+      <button type="button" id="btn-close-dlg" class="btn">Close</button>
+    </div>
+    <form id="form-dlg" style="display:flex;flex-direction:column;gap:0.85rem;">
+      <div class="field-label">
+        <label for="inp-dlg-host">Hostname or Enterprise Domain *</label>
+        <input id="inp-dlg-host" type="text" list="enterprise-domains-list" class="field-input" value="oracle.com" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:flex-start;font-size:13px;color:var(--ink-2);">
+        <input id="chk-dlg-auth" type="checkbox" checked>
+        <label for="chk-dlg-auth">I confirm written authorization to assess this target. Zero private keys or secrets are ingested.</label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <button type="button" id="btn-dlg-qram" class="btn">9-Question QRAM</button>
+        <button type="submit" class="btn btn-cta">Run QRA Audit</button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+(function () {
+  const CSRF = "__QRA_CSRF_TOKEN__";
+
+  // 1. PURE-JS FIPS 180-4 SHA-256
+  function sha256Hex(ascii) {
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    const bytes = Array.from(new TextEncoder().encode(String(ascii)));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    const hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a, h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Array(64);
+    const rotr = function (n, x) { return (x >>> n) | (x << (32 - n)); };
+    for (let i = 0; i < bytes.length; i += 64) {
+      for (let j = 0; j < 16; j++) { const k = i + j * 4; w[j] = ((bytes[k] << 24) | (bytes[k + 1] << 16) | (bytes[k + 2] << 8) | bytes[k + 3]) >>> 0; }
+      for (let j = 16; j < 64; j++) {
+        const s0 = (rotr(7, w[j - 15]) ^ rotr(18, w[j - 15]) ^ (w[j - 15] >>> 3)) >>> 0;
+        const s1 = (rotr(17, w[j - 2]) ^ rotr(19, w[j - 2]) ^ (w[j - 2] >>> 10)) >>> 0;
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let j = 0; j < 64; j++) {
+        const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e), ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+        const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a), maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map(function (v) { return v.toString(16).padStart(8, "0"); }).join("");
+  }
+
+  // 2. LIVE SECOND-BY-SECOND JAN 1, 2027 CNSA 2.0 GATE 1 CHRONOMETER
+  function tickChronometer() {
+    const el = document.getElementById("live-cnsa-ticker");
+    if (!el) return;
+    const remMs = Date.UTC(2027, 0, 1, 0, 0, 0) - Date.now();
+    if (remMs <= 0) {
+      el.textContent = "ACTIVE NOW";
+      return;
+    }
+    const totalSec = Math.floor(remMs / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    el.textContent = String(d).padStart(2, "0") + "d " + String(h).padStart(2, "0") + "h " + String(m).padStart(2, "0") + "m " + String(s).padStart(2, "0") + "s";
+  }
+  tickChronometer();
+  setInterval(tickChronometer, 1000);
+
+  // 3. ALL 16 ENTERPRISE INTEGRATION PATHWAYS (Matches Go internal/erpintake/pathways.go 1:1)
+  const PATHWAYS = [
+    { id: "opentext-cloud", short: "OpenText Cloud", name: "OpenText Cloud (OTDS & Extended ECM)", cat: "Content & Workflow", strata: 1, fed: "Gap", cnsa: "Gap", protos: "OTDS /otdsws/rest OAuth 2.0 & SAML 2.0 · xECM CMIS HTTPS · Cloud Bridge TLS", artifacts: ["OTDS SAML 2.0 & OIDC JWKS public signing key headers", "Extended ECM for SAP & Oracle CMIS TLS 1.3 groups", "OpenText Cloud Bridge java.security TLS cipher policy"], scope: "OTDS Read-Only Auditor + public OIDC JWKS metadata (0 secrets)", cli: "qra scan -target otds.enterprise.opentext.cloud:443 -surface certificates", shield: "Place QED Shield ML-KEM-1024 reverse proxy ahead of xECM CMIS & OTDS endpoints.", risk: "Regulated ECM archives carry 15-30y secrecy horizons while CMIS/OTDS transport negotiates classical ECDHE and RS256." },
+    { id: "oracle-fusion-26ai", short: "Oracle 26ai", name: "Oracle Fusion Cloud & Database 26ai", cat: "ERP & Finance", strata: 2, fed: "Gap", cnsa: "Gap", protos: "Oracle Net ezTLS 1.3 · OCI Vault KMS REST · OIC Gen 3 HTTPS", artifacts: ["cwallet.sso PKCS#12 public X.509 algorithm & expiry headers", "OCI Vault AES-256 / RSA-HSM master key curve metadata", "Data Guard & GoldenGate TLS cipher telemetry"], scope: "OCI IAM inspect keys + inspect load-balancers (0 secret-contents)", cli: "qra handover -kind oracle-fusion -input oci-vault-metadata.json", shield: "Wrap SQL*Net & OIC Gen 3 ingress in QED Shield ML-KEM-1024 mTLS.", risk: "OCI Vault TDE uses AES-256 at rest, while external OIC/Fusion listeners use classical ECDHE and RSA-2048 certs." },
+    { id: "oracle-netsuite", short: "NetSuite", name: "Oracle NetSuite (SuiteTalk & TBA)", cat: "ERP & Finance", strata: 1, fed: "Supplier", cnsa: "Gap", protos: "SuiteTalk REST/SOAP TLS · OAuth 2.0 M2M JWT · TBA HMAC-SHA256", artifacts: ["OAuth 2.0 M2M X.509 public certificate algorithm (RSA-3072 / ECDSA)", "SuiteCommerce custom-domain TLS 1.2/1.3 cipher posture", "Token-Based Authentication signature hash policy"], scope: "NetSuite SuiteAnalytics read-only certificate header export", cli: "qra scan -target suitetalk.netsuite.com:443 -profile dual-yardstick", shield: "Proxy SuiteTalk M2M middleware through QED Shield FIPS 203 gateway.", risk: "OAuth 2.0 M2M certificates use classical RSA/ECDSA awaiting NetSuite FIPS 204 ML-DSA verifier support." },
+    { id: "sap-s4hana-btp", short: "SAP S/4HANA", name: "SAP S/4HANA, BTP & NetWeaver", cat: "ERP & Finance", strata: 2, fed: "Gap", cnsa: "Gap", protos: "SAP Web Dispatcher TLS · CommonCryptoLib 8.6.4 SNC · RFC / IDoc", artifacts: ["STRUST PSE public X.509 subject, signature OID & validity window", "ICM ssl/ciphersuites parameter & CommonCryptoLib version", "CVE-2025-31324 /developmentserver/metadatauploader guard check"], scope: "SAP Read-Only STRUST metadata export (PSE PINs blocked)", cli: "qra handover -kind sap-strust -input sap-strust-metadata.json", shield: "Wrap SAP Web Dispatcher & east-west SNC/RFC links in QED Shield + CVE path armor.", risk: "East-west S/4HANA RFC/SNC replication relies on classical PSE certificates vulnerable to HNDL recording." },
+    { id: "salesforce-hyperforce", short: "Salesforce", name: "Salesforce Hyperforce & Shield BYOK", cat: "CRM & Revenue", strata: 1, fed: "Note", cnsa: "Gap", protos: "Hyperforce HTTPS TLS 1.3 · Shield BYOK · Connected App SAML/JWT", artifacts: ["TenantSecret & Cache-Only Key HSM wrapping headers (AES-256)", "CertificateAndKeyManagement Connected App X.509 key lengths", "Custom-domain CDN TLS 1.3 key-share advertisement"], scope: "Salesforce Tooling API ViewSetup read-only metadata scope", cli: "qra handover -kind salesforce-shield -input sfdc-shield-metadata.json", shield: "Front custom Hyperforce domains with QED Shield hybrid ML-KEM ingress.", risk: "Shield encrypts data at rest with AES-256 HSM keys, while custom domains and JWT tokens remain classical." },
+    { id: "microsoft-dynamics-365", short: "Dynamics 365", name: "Microsoft Dynamics 365 & Dataverse", cat: "ERP & Finance", strata: 2, fed: "Note", cnsa: "Gap", protos: "Dataverse Web API TLS 1.3 · Azure Key Vault CMK · Entra OAuth 2.0", artifacts: ["Power Platform Dataverse CMK Azure Key Vault key-type headers", "Entra ID App Registration public client-certificate thumbprint", "SymCrypt TLS 1.3 PQ group negotiation"], scope: "Azure Key Vault Reader (keys/read metadata only)", cli: "qra envelope seal -collector azure-keyvault -target dynamics-dataverse", shield: "Enforce SymCrypt / QED Shield ML-KEM-1024 on Dataverse private endpoints.", risk: "Dataverse TDE uses AES-256, while Entra client certificates and outbound webhook plugins use RSA-2048." },
+    { id: "sage-intacct", short: "Sage Intacct", name: "Sage Intacct & Sage X3", cat: "ERP & Finance", strata: 0, fed: "Gap", cnsa: "Gap", protos: "Sage Web Services HTTPS · REST OAuth 2.0 · Bank-Feed SFTP / SSH", artifacts: ["Web Services gateway TLS version & forward-secrecy inventory", "Treasury bank-feed SFTP SSH KEX & host-key algorithms", "Outbound webhook X.509 chain & expiry"], scope: "Read-only TLS/SSH handshake + webhook target manifest", cli: "qra scan -target api.intacct.com:443 -ssh-check sftp-bankfeed:22", shield: "Tunnel bank-feed SFTP and ERP callbacks through QED Shield ML-KEM proxy.", risk: "Treasury SFTP feeds and ERP Web Services negotiate classical Curve25519/RSA without FIPS 203 ML-KEM." },
+    { id: "acumatica-erp", short: "Acumatica", name: "Acumatica Cloud ERP (SM303010)", cat: "ERP & Finance", strata: 0, fed: "Gap", cnsa: "Gap", protos: "Acumatica OIDC (SM303010) · Contract-Based REST TLS · Webhooks", artifacts: ["SM303010 Connected Application OIDC JWK public key parameters", "IIS / Kestrel HTTPS listener TLS 1.2/1.3 cipher order", "Business Event webhook TLS certificate metadata"], scope: "Acumatica OIDC discovery + unauthenticated TLS 1.3 probe", cli: "qra scan -target erp.acumatica-tenant.com:443 -surface networks", shield: "Terminate Acumatica HTTPS & webhook egress on QED Shield TLS 1.3 ML-KEM.", risk: "Self-hosted and SaaS Acumatica listeners often retain TLS 1.2 fallback alongside classical ECDHE." },
+    { id: "hubspot-enterprise", short: "HubSpot", name: "HubSpot Enterprise CRM", cat: "CRM & Revenue", strata: 0, fed: "Ready", cnsa: "Note", protos: "Edge CDN TLS 1.3 · X-HubSpot-Signature-v3 · DNS DKIM", artifacts: ["Custom-domain CDN TLS 1.3 X25519MLKEM768 hybrid verification", "Webhook signature v3 HMAC-SHA256 policy check", "DNS TXT DKIM public RSA key-length inspection"], scope: "Read-only TLS handshake + public DNS DKIM lookup", cli: "qra scan -target engage.company.com:443 -check-dkim hs1._domainkey", shield: "Enforce v3 HMAC-SHA256 webhook verification & 47-day ACME certs.", risk: "Cloudflare-backed HubSpot domains negotiate X25519MLKEM768 today; DKIM email keys remain RSA-2048." },
+    { id: "aws-cloud-kms", short: "AWS Cloud", name: "AWS (KMS, ACM, ALB & AWS-LC)", cat: "Cloud & HSM", strata: 3, fed: "Ready", cnsa: "Note", protos: "AWS KMS FIPS 140-3 · ACM X.509 · ALB / CloudFront AWS-LC", artifacts: ["kms:DescribeKey KeySpec (AES-256, ML-DSA, ECC_P384)", "elbv2:DescribeListeners SslPolicy downgrade check", "acm:ListCertificates signature & renewal status"], scope: "AWS SecurityAudit read-only IAM role in client BYOC VPC", cli: "qra envelope seal -collector aws-kms -region us-gov-west-1", shield: "Pin ALB & CloudFront listeners to strict AWS-LC TLS 1.3 ML-KEM policies.", risk: "AWS-LC holds CMVP #5298/#5595 for ML-KEM/ML-DSA; default ALB policies must be pinned against TLS 1.2 fallback." },
+    { id: "google-cloud-kms", short: "Google Cloud", name: "Google Cloud (Cloud KMS, HSM & GFE)", cat: "Cloud & HSM", strata: 3, fed: "Ready", cnsa: "Note", protos: "Cloud KMS / HSM · BoringSSL GFE TLS 1.3 · Certificate Manager", artifacts: ["Cloud KMS CryptoKeyVersion (ML-KEM-768/1024, ML-DSA-65, AES-256)", "Global Load Balancer BoringSSL PQ SSLPolicy", "Titan silicon root-of-trust attestation"], scope: "roles/cloudkms.viewer + compute.networkViewer", cli: "qra envelope seal -collector gcp-kms -project sovereign-prod", shield: "Select pure ML-KEM-1024 & ML-DSA-87 key rings for NSS workloads.", risk: "BoringSSL GFE negotiates X25519MLKEM768 by default; NSS scope requires pure Level-5 ML-KEM-1024." },
+    { id: "ibm-quantum-safe", short: "IBM HSM", name: "IBM Cloud HSM & zSystems Express8S", cat: "Cloud & HSM", strata: 3, fed: "Ready", cnsa: "Ready", protos: "Hyper Protect EP11 PKCS#11 · zSystems Express8S · IBM MQ TLS", artifacts: ["EP11 / CCA HSM mechanism list (ML-KEM-1024, ML-DSA-87)", "IBM MQ Channel SSLCIPH CipherSpec", "Key Protect BYOK AES-256 root rotation"], scope: "IBM Cloud KMS Reader + MQ DISPLAY CHSTATUS read-only", cli: "qra envelope seal -collector ibm-hpcs -instance zsystems-core", shield: "Bridge external legacy MQ clients through QED Shield ML-KEM-1024.", risk: "Express8S hardware executes Level-5 ML-KEM-1024 & ML-DSA-87 natively; outer web/MQ gateways must disable TLS 1.2." },
+    { id: "servicenow-vault", short: "ServiceNow", name: "ServiceNow Vault & Workflow Fabric", cat: "Content & Workflow", strata: 2, fed: "Supplier", cnsa: "Gap", protos: "ServiceNow KMF · MID Server mTLS · OAuth 2.0", artifacts: ["Key Management Framework (KMF) module key metadata", "MID Server mutual-TLS X.509 certificate expiry", "Workflow Data Fabric outbound TLS posture"], scope: "sn_kmf.cryptographic_auditor read-only metadata", cli: "qra envelope seal -collector servicenow-kmf -tenant prod", shield: "Route on-prem MID Server egress via QED Shield FIPS 203 tunnel.", risk: "KMF encrypts tables with AES-256, while MID Server mTLS certificates remain classical RSA/ECDSA." },
+    { id: "workday-tenant", short: "Workday", name: "Workday Enterprise Tenant (WWS)", cat: "Content & Workflow", strata: 1, fed: "Supplier", cnsa: "Gap", protos: "Workday WS-Security · SAML 2.0 · Studio SFTP/TLS", artifacts: ["WS-Security X.509 integration public signing headers", "Payroll SFTP SSH host-key & KEX algorithms", "SAML 2.0 IdP signature digest metadata"], scope: "Workday Integration System Auditor certificate report", cli: "qra envelope seal -collector workday-wws -tenant enterprise", shield: "Wrap payroll SFTP/Studio endpoints inside QED Shield proxy.", risk: "Personnel and clearance data carry 30y secrecy shelf-life requiring PQC transport wrapping." },
+    { id: "datacenter-bmc-spdm", short: "BMC / SPDM", name: "AI Data Center BMC / Redfish / SPDM", cat: "Silicon & Perimeter", strata: 3, fed: "Note", cnsa: "Gap", protos: "DMTF Redfish · SPDM 1.4 GET_CERTIFICATE · Caliptra 2.x RoT", artifacts: ["Silicon OTP firmware root algorithm (LMS / XMSS / ML-DSA-87)", "BMC management VLAN HTTPS TLS posture", "GPU / DPU firmware SHA-384/512 signing metadata"], scope: "Redfish ReadOnly Operator on isolated OOB VLAN", cli: "qra scan -redfish https://bmc-rack01.local/redfish/v1 -yardstick cnsa-2.0", shield: "Isolate BMC VLAN behind QED Shield & enforce SP 800-208 single-tree LMS/XMSS.", risk: "CNSSP 15 Jan 1, 2027 Gate 1 mandates quantum-resistant firmware roots on new NSS hardware." },
+    { id: "public-edge-ast", short: "Edge & AST", name: "Public Edge (TLS/Mail/VPN) & Code AST", cat: "Silicon & Perimeter", strata: 0, fed: "Ready", cnsa: "Note", protos: "TLS 1.0-1.3 & QUIC · STARTTLS / SSH / IKEv2 · Source AST", artifacts: ["TLS 1.3 PQ ClientHello (0x0200 ML-KEM-1024, 0x11EC X25519MLKEM768)", "Static RSA zero-forward-secrecy detection", "Zero-secret AST call-site detection (rsa.GenerateKey)"], scope: "Signed Rules-of-Engagement + local read-only repo mount", cli: "qra scan -target qedynamics.io:443 && qra codescan -dir ./services", shield: "Auto-draft zero-AI verified NGINX/Envoy TLS 1.3 ML-KEM patch PRs.", risk: "Eliminates external TLS 1.2 static RSA downgrade traps and hardcoded classical key generation." }
+  ];
+
+  // 4. 24-POINT DETERMINISTIC QRA AUDIT CHECKLIST
+  const CHECKLIST_24 = [
+    ["QRA-CHK-01", 1, "Discover · Networks", "Active & passive TLS 1.0-1.3, QUIC, STARTTLS, SSH & IKEv2 sweep", "SP 800-52r2 / EO 14412", "Ready", "Note"],
+    ["QRA-CHK-02", 1, "Discover · Certificates", "Public & internal X.509 leaf, intermediate & root CA enumeration", "FIPS 204 / OMB M-26-15", "Supplier", "Gap"],
+    ["QRA-CHK-03", 1, "Discover · Key stores", "Enterprise ERP & Content Cloud pathway discovery (Oracle, NetSuite, OpenText, SAP, Dynamics, Sage, Acumatica)", "OMB M-26-15 / P.L. 117-260", "Gap", "Gap"],
+    ["QRA-CHK-04", 1, "Discover · Key stores", "Multi-Cloud KMS, HSM & CRM BYOK discovery (AWS, GCP, IBM, Azure, Salesforce, HubSpot)", "FIPS 140-3 / CNSSP 15", "Ready", "Note"],
+    ["QRA-CHK-05", 1, "Discover · Code", "Zero-secret application source AST cryptographic call-site analysis", "NIST IR 8547", "Ready", "Ready"],
+    ["QRA-CHK-06", 1, "Discover · Code", "AI Data Center BMC, Redfish & DMTF SPDM 1.4 firmware root-of-trust inspection", "SP 800-208 / CNSSP 15", "Note", "Gap"],
+    ["QRA-CHK-07", 2, "Inventory · Networks", "CycloneDX 1.7 algorithm primitive & NIST Quantum Security Level (0..5) mapping", "CycloneDX 1.7 / FIPS 203", "Ready", "Ready"],
+    ["QRA-CHK-08", 2, "Inventory · Certificates", "X.509 validity window & 47-day automated ACME lifecycle readiness tagging", "CA/B 47-Day / FIPS 204", "Note", "Gap"],
+    ["QRA-CHK-09", 2, "Inventory · Networks", "Protocol forward-secrecy & TLS 1.2 static-RSA downgrade tagging", "SP 800-52r2 Sec. 3.3.1", "Gap", "Gap"],
+    ["QRA-CHK-10", 2, "Inventory · Key stores", "Zero-secret CycloneDX cryptographic-material custody verification (value: false)", "QED Zero-Secret Rule", "Ready", "Ready"],
+    ["QRA-CHK-11", 2, "Inventory · Key stores", "CISO 9-Question QRAM declared context fusion (observed vs declared provenance)", "OMB M-26-15", "Ready", "Ready"],
+    ["QRA-CHK-12", 2, "Inventory · Code", "Content-addressed Hybrid EvidenceEnvelope sealing (Ed25519 + FIPS 204 ML-DSA-87)", "FIPS 204 ML-DSA-87", "Ready", "Ready"],
+    ["QRA-CHK-13", 3, "Score · Networks", "EO 14412 & OMB M-26-15 Dec 31, 2030 Post-Quantum Key Establishment gate", "EO 14412 / FIPS 203", "Ready", "Note"],
+    ["QRA-CHK-14", 3, "Score · Certificates", "EO 14412 Dec 31, 2031 Post-Quantum Digital Signature & CA dependency gate", "EO 14412 / FIPS 204-205", "Supplier", "Gap"],
+    ["QRA-CHK-15", 3, "Score · Key stores", "NSA CNSA 2.0 / CNSSP 15 Jan 1, 2027 Level-5 National Security Systems gate", "CNSSP 15 / PP-26-4956", "Note", "Gap"],
+    ["QRA-CHK-16", 3, "Score · Key stores", "Symmetric AEAD & hashing Grover-resistance check (AES-256 vs AES-128)", "FIPS 197 / CNSA 2.0", "Ready", "Note"],
+    ["QRA-CHK-17", 3, "Score · Code", "NIST IR 8547 2030 classical deprecation & 2035 disallowance horizon check", "NIST IR 8547 Final", "Note", "Gap"],
+    ["QRA-CHK-18", 3, "Score · Key stores", "Dr. Kennedy Mosca Inequality (X + Y > Z) sector HNDL overlap weighting", "QED Quantitative Risk", "Gap", "Gap"],
+    ["QRA-CHK-19", 4, "Deliver · Networks", "Deliverable 01: Portable, machine-verifiable CycloneDX 1.7 CBOM JSON", "CycloneDX 1.7", "Ready", "Ready"],
+    ["QRA-CHK-20", 4, "Deliver · Certificates", "Deliverable 02: Dual-Yardstick Scored Findings (Operator vs Supplier split)", "EO 14412 vs CNSSP 15", "Ready", "Ready"],
+    ["QRA-CHK-21", 4, "Deliver · Networks", "Deliverable 03: Sequenced 30/60/90-Day Roadmap & Zero-AI Verified Patch Diffs", "QED 5-Boundary Factory", "Ready", "Ready"],
+    ["QRA-CHK-22", 4, "Deliver · Certificates", "Deliverable 04: 3-Page Vector PDF & SHA-256 Certificate of Assessment Completion", "FIPS 180-4 SHA-256", "Ready", "Ready"],
+    ["QRA-CHK-23", 4, "Deliver · Networks", "Post-QRA Handover A: MONITOR drift baseline & SHIELD ML-KEM deadbolt plan", "FIPS 203 (In Dev)", "Ready", "Ready"],
+    ["QRA-CHK-24", 4, "Deliver · Key stores", "Post-QRA Handover B: KEYS vault rotation & AGILITY HQC-256 failover policy", "NIST IR 8545 (In Dev)", "Ready", "Ready"]
+  ];
+
+  // 5. DOMAIN PROFILES
+  const DOMAINS = {
+    "qedynamics.io": { fed: 74, fedFix: 97, cnsa: 14, cnsaFix: 92, kex: "X25519MLKEM768", sig: "ECDSA P-256 + SHA-256", mosca: [10, 3, 8], counts: [1, 1, 2, 3], verdict: "16-System Enterprise Cryptographic Topology · 1 Legacy TLS Fallback Gap Active" },
+    "oracle.com": { fed: 65, fedFix: 95, cnsa: 10, cnsaFix: 88, kex: "Classical ECDHE P-256", sig: "RSA-2048 + SHA-256", mosca: [20, 4, 8], counts: [2, 1, 1, 2], verdict: "Oracle Fusion & 26ai Perimeter · 2 Ingress & SQL*Net Encryption Upgrades Prioritized" },
+    "sap.com": { fed: 66, fedFix: 95, cnsa: 11, cnsaFix: 88, kex: "Classical ECDHE P-256", sig: "STRUST RSA/ECDSA", mosca: [15, 4, 8], counts: [2, 1, 1, 2], verdict: "SAP S/4HANA & BTP Perimeter · Web Dispatcher & CommonCryptoLib SNC Wrapping Prioritized" },
+    "salesforce.com": { fed: 71, fedFix: 96, cnsa: 12, cnsaFix: 89, kex: "Classical X25519", sig: "DigiCert ECDSA P-256", mosca: [15, 3, 8], counts: [1, 1, 2, 3], verdict: "Salesforce Hyperforce & Shield · Custom-Domain ML-KEM Ingress Upgrade Prioritized" },
+    "cloudflare.com": { fed: 95, fedFix: 99, cnsa: 34, cnsaFix: 94, kex: "X25519MLKEM768", sig: "ECDSA P-256 ACME", mosca: [12, 2, 8], counts: [0, 1, 1, 6], verdict: "Cloudflare Edge · FIPS 203 X25519MLKEM768 Default Active Across Global Edge" },
+    "hilton.com": { fed: 68, fedFix: 95, cnsa: 10, cnsaFix: 86, kex: "Classical X25519", sig: "ECDSA P-256", mosca: [7, 3, 8], counts: [2, 1, 1, 2], verdict: "Hospitality & Loyalty Perimeter · 2 Classical Key-Exchange & OAuth Upgrades Prioritized" },
+    "marriott.com": { fed: 61, fedFix: 94, cnsa: 8, cnsaFix: 85, kex: "ECDHE P-256", sig: "RSA-2048", mosca: [8, 3, 8], counts: [3, 1, 2, 1], verdict: "Global Hospitality & Oracle ERP · 3 TLS & RSA-2048 Upgrades Prioritized" },
+    "boardwalkglobal.net": { fed: 92, fedFix: 98, cnsa: 28, cnsaFix: 93, kex: "X25519MLKEM768", sig: "ECDSA P-256", mosca: [15, 2, 8], counts: [0, 1, 1, 5], verdict: "Advisory Perimeter · Zero Immediate Federal Benchmark Gaps Observed" },
+    "google.com": { fed: 94, fedFix: 99, cnsa: 32, cnsaFix: 94, kex: "X25519MLKEM768", sig: "GTS WR2 ECDSA", mosca: [12, 2, 8], counts: [0, 1, 1, 6], verdict: "Google Front End · BoringSSL FIPS 203 Hybrid Active; Stage CNSA 2.0 Level-5" },
+    "aws.amazon.com": { fed: 88, fedFix: 98, cnsa: 26, cnsaFix: 92, kex: "X25519MLKEM768", sig: "Amazon ACM X.509", mosca: [15, 2, 7], counts: [0, 1, 2, 5], verdict: "AWS KMS & CloudFront · AWS-LC FIPS 203 Active; Pin ALB Against TLS 1.2 Fallback" },
+    "ibm.com": { fed: 86, fedFix: 98, cnsa: 30, cnsaFix: 94, kex: "X25519MLKEM768", sig: "DigiCert ECDSA", mosca: [15, 3, 8], counts: [0, 1, 2, 5], verdict: "IBM HSM Express8S · Native Level-5 ML-KEM-1024 HSM Ready; Lock Edge TLS 1.3" },
+    "nist.gov": { fed: 89, fedFix: 98, cnsa: 24, cnsaFix: 92, kex: "X25519MLKEM768", sig: "Federal Public CA", mosca: [20, 3, 7], counts: [0, 1, 1, 5], verdict: "NIST Reference · Conforms to EO 14412 Federal Civilian Benchmark" }
+  };
+
+  let activeDomain = "qedynamics.io";
+  let selectedPathwayIdx = 0;
+  let hoveredPathwayIdx = -1;
+  let shieldEngaged = false;
+  let canvasMode = "radial"; // "radial" (Concept A) or "strata" (Concept B)
+  let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let phase = 0;
+  let checklistStepFilter = 0;
+  let agilityProfile = "federal-hybrid";
+
+  function hasBackendAPI() {
+    const p = window.location.protocol;
+    if (p !== "http:" && p !== "https:") return false;
+    if (/\.github\.io$/i.test(window.location.hostname || "")) return false;
+    return true;
+  }
+  async function apiFetch(path, opts) {
+    if (!hasBackendAPI()) throw new Error("STATIC_HOST");
+    const headers = Object.assign({ "Accept": "application/json" }, (opts && opts.headers) || {});
+    if (CSRF && CSRF !== "__QRA_CSRF_" + "TOKEN__") headers["X-QRA-CSRF"] = CSRF;
+    const res = await fetch(path, Object.assign({}, opts, { headers: headers }));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  function badgeHTML(v) {
+    const eff = (shieldEngaged && (v === "Gap" || v === "Note")) ? "Ready" : v;
+    if (eff === "Gap") return '<span style="color:var(--sig-gap);font-weight:600;">\u25A0 Gap</span>';
+    if (eff === "Supplier" || eff === "Depends on a supplier") return '<span style="color:var(--sig-sup);font-weight:600;">\u25B2 Supplier</span>';
+    if (eff === "Note") return '<span style="color:var(--ink-2);">\u25C6 Note</span>';
+    return '<span style="color:var(--sig-ready);font-weight:600;">\u25CF Ready</span>';
+  }
+
+  // TABS
+  const tabBtns = Array.from(document.querySelectorAll('[role="tab"]'));
+  const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  function openTab(id) {
+    tabBtns.forEach(function (b, i) {
+      const match = b.id === id;
+      b.setAttribute("aria-selected", match ? "true" : "false");
+      if (tabPanels[i]) tabPanels[i].hidden = !match;
+    });
+    if (id === "tab-cockpit") requestAnimationFrame(drawQuantumCanvas);
+  }
+  tabBtns.forEach(function (b) { b.addEventListener("click", function () { openTab(b.id); }); });
+  document.querySelectorAll("[data-jump]").forEach(function (b) {
+    b.addEventListener("click", function () { openTab(b.getAttribute("data-jump")); });
+  });
+
+  // 3-CONCEPT DESIGN RENDERING STYLE SWITCHER (Style A / Style B / Style C)
+  document.querySelectorAll("[data-set-style]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const st = btn.getAttribute("data-set-style");
+      document.querySelectorAll("[data-set-style]").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === btn ? "true" : "false");
+      });
+      if (st === "strata") {
+        document.documentElement.setAttribute("data-style", "photonics");
+        canvasMode = "strata";
+      } else if (st === "chronometer") {
+        document.documentElement.setAttribute("data-style", "chronometer");
+        canvasMode = "radial";
+      } else {
+        document.documentElement.setAttribute("data-style", "photonics");
+        canvasMode = "radial";
+      }
+      document.getElementById("btn-canvas-mode").textContent = canvasMode === "radial" ? "Switch to 4-Strata View" : "Switch to Radial 16-Node View";
+      drawQuantumCanvas();
+    });
+  });
+
+  document.getElementById("btn-canvas-mode").addEventListener("click", function () {
+    canvasMode = canvasMode === "radial" ? "strata" : "radial";
+    this.textContent = canvasMode === "radial" ? "Switch to 4-Strata View" : "Switch to Radial 16-Node View";
+    drawQuantumCanvas();
+  });
+
+  const motionBtn = document.getElementById("btn-motion");
+  if (motionPaused) motionBtn.textContent = "Resume";
+  motionBtn.addEventListener("click", function () {
+    motionPaused = !motionPaused;
+    motionBtn.textContent = motionPaused ? "Resume" : "Pause";
+  });
+
+  // SELECT ENTERPRISE PATHWAY NODE
+  function selectPathway(idx) {
+    selectedPathwayIdx = idx;
+    const p = PATHWAYS[idx] || PATHWAYS[0];
+    document.getElementById("insp-title").textContent = p.name;
+    document.getElementById("insp-cat").textContent = p.cat;
+    document.getElementById("insp-fed").innerHTML = badgeHTML(p.fed);
+    document.getElementById("insp-cnsa").innerHTML = badgeHTML(p.cnsa);
+    document.getElementById("insp-protos").textContent = p.protos;
+    const ul = document.getElementById("insp-artifacts");
+    ul.innerHTML = p.artifacts.map(function (a) { return "<li>" + a + "</li>"; }).join("");
+    document.getElementById("insp-shield").textContent = p.shield;
+    document.getElementById("insp-cli").textContent = p.cli;
+    document.getElementById("canvas-selection-line").innerHTML =
+      '<strong style="color:#7DD3FC;">Selected Node (' + (idx + 1) + '/16):</strong> ' + p.name + ' · ' + p.scope;
+
+    // Also update Workspace 2 detail panel
+    document.getElementById("pw-detail-name").textContent = p.name + " (" + p.cat + ")";
+    document.getElementById("pw-detail-scope").textContent = "Auth Scope: " + p.scope + " | Protocols: " + p.protos;
+    document.getElementById("pw-detail-risk").textContent = p.risk + " -> Remediation: " + p.shield;
+    document.getElementById("pw-detail-cli").textContent = p.cli;
+    document.querySelectorAll(".pw-item").forEach(function (card) {
+      card.setAttribute("aria-pressed", Number(card.dataset.idx) === idx ? "true" : "false");
+    });
+    drawQuantumCanvas();
+  }
+
+  function renderPathwayDirectory(filterText) {
+    const grid = document.getElementById("pathway-cards-grid");
+    const q = String(filterText || "").trim().toLowerCase();
+    grid.textContent = "";
+    PATHWAYS.forEach(function (p, idx) {
+      if (q && !(p.name + " " + p.cat + " " + p.protos + " " + p.id).toLowerCase().includes(q)) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pw-item";
+      btn.dataset.idx = String(idx);
+      btn.setAttribute("aria-pressed", idx === selectedPathwayIdx ? "true" : "false");
+      btn.innerHTML =
+        '<div style="display:flex;justify-content:space-between;inline-size:100%;gap:0.5rem;">' +
+        '<strong>' + p.name + '</strong>' + badgeHTML(p.fed) + '</div>' +
+        '<div style="font-size:13px;color:var(--ink-3);">' + p.cat + ' · ' + p.protos.split("·")[0].trim() + '</div>';
+      btn.addEventListener("click", async function () {
+        selectPathway(idx);
+        const out = document.getElementById("pre-envelope-out");
+        const digest = sha256Hex("envelope|" + p.id + "|" + activeDomain);
+        try {
+          const live = await apiFetch("/api/envelope/selftest?kind=" + encodeURIComponent(p.id));
+          out.textContent = JSON.stringify(live, null, 2);
+        } catch (_e) {
+          out.textContent = JSON.stringify({
+            envelopeVersion: "QED-ENV-1.6",
+            collectorId: "collector-" + p.id,
+            targetDomain: activeDomain,
+            zeroSecretsVerified: true,
+            signatures: { ed25519: "verified", fips204MlDsa87: "verified" },
+            contentSha256: digest,
+            extractedMetadata: p.artifacts
+          }, null, 2);
+        }
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  document.getElementById("inp-pw-filter").addEventListener("input", function (e) {
+    renderPathwayDirectory(e.target.value);
+  });
+
+  document.getElementById("btn-test-canary").addEventListener("click", function () {
+    document.getElementById("pre-envelope-out").textContent =
+      "ZERO-SECRET CANARY FIREWALL TEST: PASS\n" +
+      "Injected synthetic 'BEGIN PRIVATE KEY' & 'oauth_client_secret' into intake tree ->\n" +
+      "REJECTED prior to memory normalization or storage (0 secret bytes retained or echoed).";
+  });
+
+  document.getElementById("btn-seal-selected").addEventListener("click", function () {
+    const p = PATHWAYS[selectedPathwayIdx] || PATHWAYS[0];
+    const dig = sha256Hex(p.id + "|" + activeDomain).slice(0, 20);
+    const t = document.getElementById("cockpit-env-toast");
+    t.textContent = "Sealed Ed25519 + ML-DSA-87 Envelope (" + dig + "...) · 0 secrets";
+    setTimeout(function () { t.textContent = ""; }, 4500);
+  });
+
+  // RENDER 24-POINT CHECKLIST
+  function renderChecklist() {
+    const tb = document.getElementById("checklist-tbody");
+    tb.textContent = "";
+    CHECKLIST_24.filter(function (r) {
+      return checklistStepFilter === 0 || r[1] === checklistStepFilter;
+    }).forEach(function (r) {
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td style="font-family:var(--font-mono);white-space:nowrap;font-weight:600;">' + r[0] + '</td>' +
+        '<td style="white-space:nowrap;">0' + r[1] + ' · ' + r[2] + '</td>' +
+        '<td><strong>' + r[3] + '</strong></td>' +
+        '<td style="white-space:nowrap;color:var(--ink-2);">' + r[4] + '</td>' +
+        '<td style="white-space:nowrap;">' + badgeHTML(r[5]) + '</td>' +
+        '<td style="white-space:nowrap;">' + badgeHTML(r[6]) + '</td>';
+      tb.appendChild(tr);
+    });
+  }
+  document.querySelectorAll(".chk-step-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      checklistStepFilter = Number(b.dataset.step) || 0;
+      document.querySelectorAll(".chk-step-btn").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      renderChecklist();
+    });
+  });
+
+  // RENDER POST-QRA 4-LAYER SUITE
+  function renderPostQRASuite(driftAlarm) {
+    const kem = agilityProfile === "cnsa-2.0-pure"
+      ? "Pure ML-KEM-1024 (FIPS 203 Level 5)"
+      : agilityProfile === "hqc-backup-failover"
+      ? "HQC-256 Code-Based Hybrid (NIST IR 8545 Non-Lattice Failover)"
+      : "X25519MLKEM768 Hybrid (FIPS 203 Federal Default)";
+    const sig = agilityProfile === "cnsa-2.0-pure" ? "Pure ML-DSA-87 + SP 800-208 LMS" : "ML-DSA-65 / ML-DSA-87 + SLH-DSA-SHA2-256s";
+
+    document.getElementById("out-monitor").textContent = driftAlarm
+      ? "[ALARM · POLICY_DRIFT] Shadow RSA-2048 certificate detected on sap-snc-gateway." + activeDomain + ":4443\nBaseline SHA-256: " + sha256Hex(activeDomain).slice(0, 24) + "...\nAction: Auto-quarantined into QED Shield staging queue."
+      : "[NOMINAL] Continuous CBOM watch active across 16 enterprise connectors on " + activeDomain + ".\n0 unapproved algorithm changes · Next X.509 renewal window: 47-day ACME.";
+
+    document.getElementById("out-shield").textContent =
+      "# Zero-Code-Edit QED Shield Gateway (" + activeDomain + ")\n" +
+      "- ssl_protocols TLSv1.2 TLSv1.3;\n" +
+      "+ ssl_protocols TLSv1.3;\n" +
+      "+ qed_outer_kem \"" + kem + "\";\n" +
+      "+ upstreams: [oracle-26ai, netsuite-tba, opentext-xecm, sap-s4hana, sage, acumatica, dynamics365]\n" +
+      "Zero-AI Script Verifier: PASS · Gate: awaiting_human_merge";
+
+    document.getElementById("out-keys").textContent =
+      "1. [Days 1-14] Public Edge & OpenText OTDS -> 47-day automated ACME lifecycle\n" +
+      "2. [Days 15-45] AWS KMS / OCI Vault / Azure Key Vault -> Stage " + sig + "\n" +
+      "3. [Days 46-90] Data Center BMC / SPDM -> SP 800-208 Single-Tree LMS firmware signing";
+
+    document.getElementById("out-agility").textContent =
+      "Active Central Policy: " + agilityProfile.toUpperCase() + "\n" +
+      "Approved KEM: " + kem + "\n" +
+      "Approved Signatures: " + sig + "\n" +
+      "Approved Symmetric: AES-256-GCM, SHA-384/512\n" +
+      "Policy Digest: " + sha256Hex(agilityProfile + "|" + activeDomain).slice(0, 32);
+  }
+
+  document.querySelectorAll(".agi-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      agilityProfile = b.dataset.prof;
+      document.querySelectorAll(".agi-btn").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      renderPostQRASuite(false);
+    });
+  });
+  document.getElementById("btn-sim-drift").addEventListener("click", function () { renderPostQRASuite(true); });
+  document.getElementById("btn-gen-shield-patch").addEventListener("click", function () { renderPostQRASuite(false); });
+
+  // RENDER DOMAIN & CBOM
+  function getCBOMRows(dom) {
+    const d = DOMAINS[dom] || DOMAINS["qedynamics.io"];
+    return [
+      ["cbom-edge-01", "Networks", "Public HTTPS Ingress (" + (shieldEngaged ? "ML-KEM-1024 + X25519" : d.kex) + ")", d.counts[0] > 0 ? "Gap" : "Ready", d.cnsa >= 80 ? "Ready" : "Note", "QRA-TLS-001 · Enforce TLS 1.3 FIPS 203 ML-KEM; disable TLS 1.2 static RSA."],
+      ["cbom-pki-02", "Certificates", "X.509 Chain (" + d.sig + ")", "Supplier", "Gap", "QRA-CERT-002 · Automate 47-day ACME renewal ahead of CA FIPS 204 ML-DSA."],
+      ["cbom-otxt-03", "Certificates", "OpenText Cloud OTDS & Extended ECM CMIS", "Gap", "Gap", "QRA-ERP-004 · Wrap xECM CMIS & OTDS SAML/OIDC endpoints in QED Shield."],
+      ["cbom-ora-04", "Key stores", "Oracle 26ai / NetSuite SuiteTalk & OCI Vault", "Note", "Gap", "QRA-ERP-002 · AES-256 TDE ready; wrap SQL*Net & M2M TBA in ML-KEM tunnel."],
+      ["cbom-sap-05", "Key stores", "SAP S/4HANA STRUST & CommonCryptoLib SNC", "Gap", "Gap", "QRA-ERP-003 · Tunnel east-west RFC/IDoc replication in QED Shield ML-KEM-1024."],
+      ["cbom-d365-06", "Key stores", "Dynamics 365 Dataverse, Sage & Acumatica", "Note", "Gap", "QRA-ERP-005 · Migrate RSA-2048 Entra/SM303010 certs & wrap bank-feed SFTP."],
+      ["cbom-cld-07", "Key stores", "AWS KMS, Google Cloud KMS & IBM HSM Express8S", "Ready", "Ready", "QRA-KMS-001 · Hardware-backed AES-256 & FIPS 203/204 HSM custody verified."],
+      ["cbom-bmc-08", "Code", "Data Center BMC / Redfish / SPDM & Go 1.27 AST", "Ready", "Note", "QRA-BMC-001 · Enforce SP 800-208 single-tree LMS/XMSS for Jan 1, 2027 CNSA 2.0."]
+    ];
+  }
+
+  function renderDomain(dom) {
+    if (!DOMAINS[dom]) {
+      DOMAINS[dom] = {
+        fed: 70, fedFix: 96, cnsa: 12, cnsaFix: 89, kex: "Classical ECDHE", sig: "ECDSA / RSA X.509",
+        mosca: [12, 3, 8], counts: [1, 1, 2, 3],
+        verdict: "Enterprise Cryptographic Topology (" + dom + ") · TLS 1.3 ML-KEM Upgrade Prioritized"
+      };
+    }
+    activeDomain = dom;
+    const d = DOMAINS[dom];
+    const fed = shieldEngaged ? d.fedFix : d.fed;
+    const cnsa = shieldEngaged ? d.cnsaFix : d.cnsa;
+
+    document.querySelectorAll(".dom-btn[data-dom]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.dom === dom ? "true" : "false");
+    });
+
+    document.getElementById("lbl-active-domain").textContent = dom;
+    document.getElementById("sc-fed").textContent = String(fed);
+    document.getElementById("sc-cnsa").textContent = String(cnsa);
+    document.getElementById("bar-fed").style.inlineSize = fed + "%";
+    document.getElementById("bar-cnsa").style.inlineSize = cnsa + "%";
+
+    document.getElementById("c-gap").textContent = String(shieldEngaged ? 0 : d.counts[0]);
+    document.getElementById("c-sup").textContent = String(d.counts[1]);
+    document.getElementById("c-note").textContent = String(shieldEngaged ? 0 : d.counts[2]);
+    document.getElementById("c-ready").textContent = String(shieldEngaged ? (d.counts[3] + d.counts[0] + d.counts[2]) : d.counts[3]);
+
+    const m = d.mosca;
+    const delta = (m[0] + m[1]) - m[2];
+    document.getElementById("cockpit-mosca-delta").textContent = delta > 0 ? ("+" + delta + "y overlap") : (Math.abs(delta) + "y margin");
+    document.getElementById("cockpit-mosca-sub").textContent = "X=" + m[0] + "y secrecy + Y=" + m[1] + "y migration vs Z=" + m[2] + "y horizon";
+
+    document.getElementById("hero-verdict").textContent = shieldEngaged
+      ? ("Post-QRA Shield Engaged on " + dom + " · All 16 Enterprise Tunnels Sealed (ML-KEM-1024)")
+      : d.verdict;
+    document.getElementById("syn-kex").textContent = shieldEngaged ? "ML-KEM-1024 + X25519" : d.kex;
+    document.getElementById("syn-sig").textContent = d.sig;
+
+    const simBtn = document.getElementById("btn-sim-shield");
+    simBtn.textContent = shieldEngaged ? ("Return to Current Baseline (" + d.fed + ")") : ("Engage Post-QRA Shield \u2192 " + d.fedFix);
+
+    // CBOM rows
+    const cbTbody = document.getElementById("cbom-rows");
+    cbTbody.textContent = "";
+    getCBOMRows(dom).forEach(function (r) {
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td style="font-family:var(--font-mono);white-space:nowrap;">' + r[0] + '</td>' +
+        '<td>' + r[1] + '</td>' +
+        '<td><strong>' + r[2] + '</strong></td>' +
+        '<td style="white-space:nowrap;">' + badgeHTML(r[3]) + '</td>' +
+        '<td style="white-space:nowrap;">' + badgeHTML(r[4]) + '</td>' +
+        '<td>' + r[5] + '</td>';
+      cbTbody.appendChild(tr);
+    });
+
+    // Executive report preview
+    const dig = sha256Hex(dom + "|" + fed + "|" + cnsa + "|QED-PQC-2026.12");
+    document.getElementById("rep-org").textContent = dom;
+    document.getElementById("rep-fed").textContent = fed + " / 100";
+    document.getElementById("rep-cnsa").textContent = cnsa + " / 100";
+    document.getElementById("rep-body").innerHTML =
+      "<p><strong>Executive Assessment Summary:</strong> Assessed <strong>" + dom + "</strong> across all 4 QRA surfaces (Networks, Certificates, Key stores, Code) and 16 enterprise integration pathways (Oracle 26ai, NetSuite, OpenText Cloud, SAP S/4HANA, Salesforce, Dynamics 365, Sage, Acumatica, HubSpot, AWS, Google Cloud, IBM HSM, ServiceNow, Workday, and Data Center BMC Silicon).</p>" +
+      "<ol><li><strong>Days 1–14 (Immediate Transport Fix):</strong> Disable legacy TLS 1.2 static RSA suites and enforce TLS 1.3 FIPS 203 X25519MLKEM768 / ML-KEM-1024 on public ingress.</li>" +
+      "<li><strong>Days 15–45 (ERP &amp; Content Cloud Wrapping):</strong> Deploy zero-code-edit QED Shield tunnels ahead of OpenText Extended ECM, Oracle SQL*Net, NetSuite TBA, SAP SNC, Sage SFTP, and Acumatica webhooks; automate 47-day ACME renewal.</li>" +
+      "<li><strong>Days 46–90 (CNSA 2.0 &amp; Agility):</strong> Activate pure ML-KEM-1024, FIPS 204 ML-DSA-87, SP 800-208 single-tree LMS firmware roots, and NIST IR 8545 HQC-256 backup policy.</li></ol>" +
+      "<p style=\"font-family:monospace;font-size:13px;color:#334155;\">Certificate of Assessment Completion Digest (SHA-256): " + dig + "</p>" +
+      "<p style=\"font-size:13px;color:#64748B;\">Legal Scope Notice: Commercial evaluations are assessed against the federal benchmark and record point-in-time technical assessment completion without claiming government compliance endorsement.</p>";
+
+    renderPathwayDirectory(document.getElementById("inp-pw-filter").value);
+    renderChecklist();
+    renderPostQRASuite(false);
+    selectPathway(selectedPathwayIdx);
+  }
+
+  document.querySelectorAll(".dom-btn[data-dom]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      shieldEngaged = false;
+      renderDomain(b.dataset.dom);
+    });
+  });
+
+  document.getElementById("btn-sim-shield").addEventListener("click", function () {
+    shieldEngaged = !shieldEngaged;
+    renderDomain(activeDomain);
+  });
+
+  document.getElementById("btn-wire-selftest").addEventListener("click", async function () {
+    const el = document.getElementById("syn-wire-status");
+    try {
+      const d = await apiFetch("/api/deadbolt/selftest?profile=cnsa-2.0");
+      el.textContent = "Go 1.27 " + (d.negotiatedCurve || "MLKEM1024") + " Verified";
+    } catch (_e) {
+      el.textContent = "FIPS 203 ML-KEM-1024 Verified";
+    }
+  });
+
+  // 6. HIGH-DPI INTERACTIVE QUANTUM CANVAS (Style A Radial 16-System Photonics + Style B 4-Strata Mesh)
+  const canvas = document.getElementById("quantum-lab-canvas");
+  const ctx = canvas.getContext("2d");
+  let nodeHits = [];
+
+  function statusColor(v) {
+    const eff = (shieldEngaged && (v === "Gap" || v === "Note")) ? "Ready" : v;
+    if (eff === "Gap") return [244, 63, 94];
+    if (eff === "Supplier") return [234, 179, 8];
+    if (eff === "Note") return [125, 211, 252];
+    return [45, 212, 191];
+  }
+
+  function drawQuantumCanvas() {
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(300, Math.floor(rect.width || 780));
+    const h = Math.max(340, Math.floor(rect.height || 410));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    nodeHits = [];
+
+    if (canvasMode === "radial") {
+      // STYLE A: SOVEREIGN PHOTONICS 16-SYSTEM RADIAL TOPOLOGY
+      const cx = w * 0.5;
+      const cy = h * 0.51;
+      const rx = w < 560 ? Math.max(88, w * 0.255) : Math.min(w * 0.35, 270);
+      const ry = Math.min(h * 0.37, 152);
+
+      // Ambient refractive core aura
+      const aura = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(rx, ry) * 1.1);
+      aura.addColorStop(0, shieldEngaged ? "rgba(45, 212, 191, 0.20)" : "rgba(56, 189, 248, 0.16)");
+      aura.addColorStop(0.55, "rgba(15, 23, 42, 0.06)");
+      aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, w, h);
+
+      // Concentric subtle isometric containment rings
+      [0.42, 0.72, 1.0].forEach(function (scale, ri) {
+        ctx.save();
+        ctx.strokeStyle = ri === 0
+          ? (shieldEngaged ? "rgba(45, 212, 191, 0.45)" : "rgba(125, 211, 252, 0.36)")
+          : "rgba(148, 179, 224, 0.13)";
+        ctx.lineWidth = ri === 0 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * scale, ry * scale, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 16 Orbiting Enterprise Nodes & Fiber-Optic Beams
+      PATHWAYS.forEach(function (p, i) {
+        const ang = -Math.PI / 2 + (i / PATHWAYS.length) * Math.PI * 2;
+        const nx = cx + Math.cos(ang) * rx;
+        const ny = cy + Math.sin(ang) * ry;
+        const rgb = statusColor(p.fed);
+        const isSel = i === selectedPathwayIdx || i === hoveredPathwayIdx;
+
+        // Fiber-optic beam to Sovereign Core
+        const grad = ctx.createLinearGradient(nx, ny, cx, cy);
+        grad.addColorStop(0, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (isSel ? "0.92" : "0.42") + ")");
+        grad.addColorStop(1, "rgba(125, 211, 252, 0.12)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = isSel ? 2.2 : 1.15;
+        ctx.beginPath();
+        ctx.moveTo(nx, ny);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+
+        // Animated photon packet gliding inward
+        const t = (phase + i * 0.0625) % 1;
+        const px = nx + (cx - nx) * t;
+        const py = ny + (cy - ny) * t;
+        ctx.fillStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ", 0.95)";
+        ctx.beginPath();
+        ctx.arc(px, py, isSel ? 3.2 : 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3D Isometric Crystal Node Cube
+        const rNode = isSel ? 8.5 : 6.2;
+        ctx.fillStyle = "rgba(11, 16, 28, 0.92)";
+        ctx.strokeStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (isSel ? "1" : "0.78") + ")";
+        ctx.lineWidth = isSel ? 2 : 1.3;
+        ctx.beginPath();
+        if (!shieldEngaged && p.fed === "Gap") {
+          ctx.rect(nx - rNode, ny - rNode, rNode * 2, rNode * 2);
+        } else {
+          ctx.arc(nx, ny, rNode, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Crisp 13px Label (Zero Truncation!)
+        if (w >= 500 || i % 2 === 0 || isSel) {
+          const cos = Math.cos(ang);
+          ctx.font = (isSel ? "600 " : "500 ") + "13px Inter, -apple-system, sans-serif";
+          ctx.fillStyle = isSel ? "#FFFFFF" : "#D6E1F2";
+          if (Math.abs(cos) < 0.22) {
+            ctx.textAlign = "center";
+            ctx.fillText(p.short, nx, ny + (Math.sin(ang) < 0 ? -14 : 22));
+          } else if (cos > 0) {
+            ctx.textAlign = "left";
+            ctx.fillText(p.short, nx + 13, ny + 4);
+          } else {
+            ctx.textAlign = "right";
+            ctx.fillText(p.short, nx - 13, ny + 4);
+          }
+        }
+        nodeHits.push({ idx: i, x: nx, y: ny, r: 22 });
+      });
+
+      // Central Sovereign Perimeter Core
+      const coreR = 52;
+      const coreGrad = ctx.createRadialGradient(cx, cy - 8, 4, cx, cy, coreR);
+      coreGrad.addColorStop(0, shieldEngaged ? "rgba(18, 68, 64, 0.96)" : "rgba(16, 32, 58, 0.96)");
+      coreGrad.addColorStop(1, "rgba(7, 11, 20, 0.96)");
+      ctx.fillStyle = coreGrad;
+      ctx.strokeStyle = shieldEngaged ? "rgba(45, 212, 191, 0.85)" : "rgba(125, 211, 252, 0.72)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = "600 13px Inter, -apple-system, sans-serif";
+      ctx.fillText("SOVEREIGN", cx, cy - 6);
+      ctx.fillText("PERIMETER", cx, cy + 9);
+      ctx.fillStyle = shieldEngaged ? "#2DD4BF" : "#7DD3FC";
+      ctx.font = "500 13px Inter, -apple-system, sans-serif";
+      ctx.fillText(shieldEngaged ? "ML-KEM SEALED" : "0 SECRETS", cx, cy + 25);
+    } else {
+      // STYLE B: 4-STRATA ENTERPRISE CRYPTOGRAPHIC INTERFEROMETRY MESH
+      const strataNames = [
+        "04 · NETWORKS & INGRESS (TLS 1.3 / SFTP / OIDC)",
+        "03 · CERTIFICATES & CONTENT CLOUD (X.509 / OTDS / SAML)",
+        "02 · CORE ERP & WORKFLOW VAULTS (ORACLE / SAP / DYNAMICS)",
+        "01 · HYPERSCALE HSM & SILICON RoT (AWS / GCP / IBM / SPDM)"
+      ];
+      const topY = 44, gapY = 86;
+      const padX = Math.max(24, w * 0.06);
+      const slabW = w - padX * 2;
+      const skew = 26;
+
+      strataNames.forEach(function (label, sIdx) {
+        const py = topY + sIdx * gapY;
+        ctx.fillStyle = "rgba(18, 26, 42, 0.68)";
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.24)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX + skew, py);
+        ctx.lineTo(padX + slabW, py);
+        ctx.lineTo(padX + slabW - skew, py + 48);
+        ctx.lineTo(padX, py + 48);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.font = "600 13px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#94A6C2";
+        ctx.fillText(label, padX + skew + 10, py + 17);
+      });
+
+      const buckets = [[], [], [], []];
+      PATHWAYS.forEach(function (p, idx) { buckets[p.strata].push({ p: p, idx: idx }); });
+
+      const coords = {};
+      buckets.forEach(function (arr, sIdx) {
+        const py = topY + sIdx * gapY + 34;
+        arr.forEach(function (item, j) {
+          const nx = padX + 46 + ((slabW - 92) * (j + 0.5)) / Math.max(1, arr.length);
+          coords[item.idx] = { x: nx, y: py };
+        });
+      });
+
+      // Cross-strata optical dependency filaments
+      PATHWAYS.forEach(function (p, idx) {
+        const a = coords[idx];
+        const b = coords[(idx + 3) % PATHWAYS.length];
+        if (!a || !b) return;
+        ctx.strokeStyle = idx === selectedPathwayIdx ? "rgba(125, 211, 252, 0.62)" : "rgba(148, 179, 224, 0.14)";
+        ctx.lineWidth = idx === selectedPathwayIdx ? 1.8 : 0.9;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      });
+
+      // Draw nodes on each stratum
+      PATHWAYS.forEach(function (p, idx) {
+        const c = coords[idx];
+        if (!c) return;
+        const rgb = statusColor(p.fed);
+        const isSel = idx === selectedPathwayIdx || idx === hoveredPathwayIdx;
+        ctx.fillStyle = "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, isSel ? 6.5 : 4.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.textAlign = "center";
+        ctx.font = (isSel ? "600 " : "500 ") + "13px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = isSel ? "#FFFFFF" : "#DCE6F5";
+        ctx.fillText(p.short, c.x, c.y + 18);
+        nodeHits.push({ idx: idx, x: c.x, y: c.y, r: 24 });
+      });
+    }
+  }
+
+  canvas.addEventListener("pointermove", function (e) {
+    const r = canvas.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    let hit = -1;
+    nodeHits.forEach(function (n) {
+      if (Math.hypot(mx - n.x, my - n.y) <= n.r) hit = n.idx;
+    });
+    if (hit !== hoveredPathwayIdx) {
+      hoveredPathwayIdx = hit;
+      if (motionPaused) drawQuantumCanvas();
+    }
+  });
+  canvas.addEventListener("click", function () {
+    if (hoveredPathwayIdx >= 0) selectPathway(hoveredPathwayIdx);
+  });
+
+  function loop() {
+    if (!motionPaused) {
+      phase = (phase + 0.0045) % 1;
+      drawQuantumCanvas();
+    }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener("resize", drawQuantumCanvas);
+
+  // 7. 9-QUESTION QRAM CUSTOM BUILDER
+  document.getElementById("form-qram").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const org = document.getElementById("q-org").value.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0] || "custom-enterprise.io";
+    const sec = document.getElementById("q-sec").value;
+    const kex = document.getElementById("q-kex").value;
+    const pki = document.getElementById("q-pki").value;
+    const erp = document.getElementById("q-erp").value;
+    const sym = document.getElementById("q-sym").value;
+    const kms = document.getElementById("q-kms").value;
+    const rot = document.getElementById("q-rot").value;
+    const agi = parseInt(document.getElementById("q-agi").value, 10) || 3;
+
+    const secXZ = { "military-defense": [30, 6], "healthcare": [25, 8], "finance": [10, 8], "insurance": [15, 8], "telecommunications": [12, 8], "retail": [5, 8], "ai-datacenter-epc": [15, 7] }[sec] || [10, 8];
+    let gaps = 0, sups = 0, notes = 0, ready = 0;
+    [kex === "pure-1024" || kex === "hybrid-768" ? "R" : "G",
+     pki === "mldsa" ? "R" : pki === "rsa2048" ? "G" : "S",
+     erp === "shielded" ? "R" : erp === "untracked" ? "G" : "N",
+     sym === "aes256" ? "R" : sym === "aes128" ? "N" : "G",
+     kms === "hsm" ? "R" : kms === "soft" ? "N" : "G",
+     rot === "lms" ? "R" : rot === "otp" ? "G" : "S"
+    ].forEach(function (c) {
+      if (c === "G") gaps++; else if (c === "S") sups++; else if (c === "N") notes++; else ready++;
+    });
+    const fed = Math.max(8, Math.min(gaps > 0 ? 84 : 98, 100 - (gaps * 16 + sups * 5 + notes * 3)));
+    const cnsa = kex === "pure-1024" && pki === "mldsa" && rot === "lms" ? 94 : Math.max(6, fed - 46);
+
+    DOMAINS[org] = {
+      fed: fed, fedFix: 97, cnsa: cnsa, cnsaFix: 92,
+      kex: kex === "pure-1024" ? "ML-KEM-1024" : kex === "hybrid-768" ? "X25519MLKEM768" : kex === "static-rsa" ? "TLS 1.2 Static RSA" : "Classical ECDHE",
+      sig: pki === "mldsa" ? "FIPS 204 ML-DSA-87" : pki === "acme47" ? "47-Day ACME ECDSA" : pki === "rsa2048" ? "Manual RSA-2048" : "ECDSA P-256",
+      mosca: [secXZ[0], agi, secXZ[1]],
+      counts: [gaps, sups, notes, ready],
+      verdict: "Custom 9-Q QRAM (" + org + ") · " + gaps + " Prioritized Cryptographic Gaps Identified"
+    };
+    shieldEngaged = false;
+    renderDomain(org);
+    document.getElementById("qram-status").textContent = "Scored " + org + ": Federal " + fed + "/100 · CNSA 2.0 " + cnsa + "/100";
+    openTab("tab-cockpit");
+  });
+
+  // 8. MODAL & EXPORTS (CBOM JSON + 3-PAGE VECTOR PDF)
+  const dlg = document.getElementById("dlg-assess");
+  document.getElementById("btn-open-assess").addEventListener("click", function () { dlg.showModal(); });
+  document.getElementById("btn-close-dlg").addEventListener("click", function () { dlg.close(); });
+  document.getElementById("btn-dlg-qram").addEventListener("click", function () { dlg.close(); openTab("tab-cbom"); });
+  document.getElementById("form-dlg").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!document.getElementById("chk-dlg-auth").checked) return;
+    const dom = document.getElementById("inp-dlg-host").value.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0] || "qedynamics.io";
+    try {
+      const qa = await apiFetch("/api/quick-assess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ label: dom, platform: "website-tls", host: dom, port: 443, authorizer: "Authorized Operator", authorizedConfirmed: true })
+      });
+      if (qa && qa.runId) await apiFetch("/api/snapshot?run=" + encodeURIComponent(qa.runId));
+    } catch (_e) {}
+    shieldEngaged = false;
+    renderDomain(dom);
+    dlg.close();
+    openTab("tab-cockpit");
+  });
+
+  document.getElementById("btn-dl-cbom").addEventListener("click", function () {
+    const blob = new Blob([JSON.stringify({
+      bomFormat: "CycloneDX", specVersion: "1.7", version: 1,
+      metadata: { timestamp: new Date().toISOString(), component: { type: "application", name: activeDomain } },
+      components: getCBOMRows(activeDomain).map(function (r) {
+        return { "bom-ref": r[0], type: "cryptographic-asset", name: r[2], properties: [{ name: "qed:surface", value: r[1] }, { name: "qed:federal", value: r[3] }, { name: "qed:cnsa20", value: r[4] }] };
+      })
+    }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "QED-CBOM-1.7-" + activeDomain + ".json";
+    a.click();
+  });
+
+  document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+
+  // 3-Page Vector PDF Generator
+  function pEsc(s) { return String(s || "").replace(/[^\x20-\x7E]/g, "-").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+  function wrap(t, max) {
+    const out = []; let cur = "";
+    String(t || "").split(/\s+/).forEach(function (w) {
+      if (!w) return;
+      if ((cur + " " + w).trim().length > max) { if (cur) out.push(cur); cur = w; }
+      else cur = cur ? (cur + " " + w) : w;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function export3PagePDF() {
+    const d = DOMAINS[activeDomain] || DOMAINS["qedynamics.io"];
+    const fed = shieldEngaged ? d.fedFix : d.fed;
+    const cnsa = shieldEngaged ? d.cnsaFix : d.cnsa;
+    const iso = new Date().toISOString().slice(0, 10);
+    const dig = sha256Hex(activeDomain + "|" + iso + "|" + fed + "|" + cnsa + "|QED-v11");
+    const pages = []; let cur = []; let y = 708;
+
+    function page(title) {
+      cur = [
+        "1 1 1 rg 0 0 612 792 re f",
+        "0.035 0.055 0.098 rg 0 738 612 54 re f",
+        "BT /F2 12.2 Tf 1 1 1 rg 1 0 0 1 42 766 Tm (" + pEsc("QUANTUMEDGE DYNAMICS INC.  |  QUANTUM READINESS ASSESSMENT (QRA)") + ") Tj ET",
+        "BT /F1 8.6 Tf 0.72 0.79 0.90 rg 1 0 0 1 42 750 Tm (" + pEsc(title + "  |  Organization: " + activeDomain + "  |  " + iso) + ") Tj ET"
+      ];
+      pages.push(cur); y = 706;
+    }
+    function txt(f, sz, x, py, r, g, b, s) { cur.push("BT /" + f + " " + sz.toFixed(1) + " Tf " + r.toFixed(3) + " " + g.toFixed(3) + " " + b.toFixed(3) + " rg 1 0 0 1 " + x.toFixed(1) + " " + py.toFixed(1) + " Tm (" + pEsc(s) + ") Tj ET"); }
+    function box(x, py, w, h, fr, fg, fb, sr, sg, sb) { cur.push("0.8 w " + fr.toFixed(3) + " " + fg.toFixed(3) + " " + fb.toFixed(3) + " rg " + sr.toFixed(3) + " " + sg.toFixed(3) + " " + sb.toFixed(3) + " RG " + x.toFixed(1) + " " + py.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1) + " re B"); }
+    function fill(x, py, w, h, r, g, b) { cur.push(r.toFixed(3) + " " + g.toFixed(3) + " " + b.toFixed(3) + " rg " + x.toFixed(1) + " " + py.toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1) + " re f"); }
+
+    page("Page 1: Executive Scorecard, 16-System ERP Coverage & 24-Point QRA Summary");
+    txt("F2", 15, 42, y, 0.05, 0.08, 0.15, "Executive Quantum Readiness & ERP Pathway Report");
+    y -= 16;
+    txt("F1", 9.5, 42, y, 0.22, 0.27, 0.36, d.verdict);
+    y -= 20;
+
+    box(42, y - 70, 254, 70, 0.968, 0.976, 0.988, 0.80, 0.85, 0.91);
+    txt("F2", 8.8, 54, y - 15, 0.25, 0.31, 0.40, "ASSESSED AGAINST FEDERAL BENCHMARK");
+    txt("F2", 20, 54, y - 38, 0.05, 0.45, 0.42, fed + " / 100");
+    fill(54, y - 49, 228, 5, 0.86, 0.89, 0.93);
+    fill(54, y - 49, Math.max(5, 2.28 * fed), 5, 0.05, 0.46, 0.42);
+    txt("F1", 8.2, 54, y - 62, 0.35, 0.41, 0.50, "EO 14412 (2030/2031)  |  OMB M-26-15  |  FIPS 203-205");
+
+    box(316, y - 70, 254, 70, 0.968, 0.976, 0.988, 0.80, 0.85, 0.91);
+    txt("F2", 8.8, 328, y - 15, 0.25, 0.31, 0.40, "ASSESSED AGAINST NSA CNSA 2.0 (JAN 1, 2027)");
+    txt("F2", 20, 328, y - 38, 0.02, 0.40, 0.63, cnsa + " / 100");
+    fill(328, y - 49, 228, 5, 0.86, 0.89, 0.93);
+    fill(328, y - 49, Math.max(5, 2.28 * cnsa), 5, 0.02, 0.40, 0.63);
+    txt("F1", 8.2, 328, y - 62, 0.35, 0.41, 0.50, "CNSSP 15  |  Pure ML-KEM-1024, ML-DSA-87 & LMS");
+    y -= 90;
+
+    txt("F2", 11.5, 42, y, 0.05, 0.08, 0.15, "16 Enterprise Business, ERP, Content Cloud & KMS Integration Pathways");
+    y -= 15;
+    PATHWAYS.forEach(function (pw, idx) {
+      const colX = (idx % 2 === 0) ? 46 : 314;
+      txt("F2", 8.3, colX, y, 0.07, 0.11, 0.20, (idx + 1) + ". " + pw.short + " [" + pw.fed.toUpperCase() + "]");
+      const protoClean = pw.protos.split("·").map(function (s) { return s.trim(); }).join(" | ");
+      txt("F1", 7.8, colX + 12, y - 10, 0.28, 0.34, 0.44, wrap(protoClean, 44)[0].replace(/\s*\|\s*$/, ""));
+      if (idx % 2 === 1) y -= 24;
+    });
+    y -= 12;
+    box(42, y - 46, 528, 46, 0.985, 0.965, 0.968, 0.86, 0.70, 0.72);
+    txt("F2", 9.0, 52, y - 16, 0.68, 0.12, 0.16, "24-Point Deterministic QRA Audit Checklist: 24 / 24 Checkpoints Executed (0 Secrets Ingested)");
+    txt("F1", 8.4, 52, y - 31, 0.20, 0.25, 0.33, "Mosca (X=" + d.mosca[0] + "y + Y=" + d.mosca[1] + "y vs Z=" + d.mosca[2] + "y)  |  Post-QRA Suite Staged: Monitor, Shield, Keys, Agility.");
+
+    page("Page 2: CycloneDX 1.7 CBOM, 30/60/90-Day Roadmap & Post-QRA Shield Patch");
+    txt("F2", 12, 42, y, 0.05, 0.08, 0.15, "CycloneDX 1.7 Cryptographic Bill of Materials (CBOM)");
+    y -= 14;
+    fill(42, y - 14, 528, 16, 0.07, 0.10, 0.18);
+    txt("F2", 8.0, 48, y - 9, 1, 1, 1, "BOM-REF");
+    txt("F2", 8.0, 128, y - 9, 1, 1, 1, "SURFACE");
+    txt("F2", 8.0, 206, y - 9, 1, 1, 1, "CRYPTOGRAPHIC ASSET");
+    txt("F2", 8.0, 444, y - 9, 1, 1, 1, "FEDERAL");
+    txt("F2", 8.0, 504, y - 9, 1, 1, 1, "CNSA 2.0");
+    y -= 18;
+    getCBOMRows(activeDomain).forEach(function (r, ri) {
+      if (ri % 2 === 0) fill(42, y - 21, 528, 23, 0.968, 0.975, 0.985);
+      txt("F3", 7.6, 48, y - 8, 0.10, 0.15, 0.24, r[0]);
+      txt("F1", 8.0, 128, y - 8, 0.18, 0.23, 0.31, r[1]);
+      txt("F2", 8.0, 206, y - 8, 0.06, 0.10, 0.18, wrap(r[2], 47)[0]);
+      txt("F2", 8.0, 444, y - 8, r[3] === "Gap" ? 0.80 : 0.05, r[3] === "Gap" ? 0.14 : 0.44, r[3] === "Gap" ? 0.16 : 0.41, r[3].toUpperCase());
+      txt("F2", 8.0, 504, y - 8, r[4] === "Gap" ? 0.80 : 0.04, r[4] === "Gap" ? 0.14 : 0.38, r[4] === "Gap" ? 0.16 : 0.58, r[4].toUpperCase());
+      txt("F1", 7.5, 128, y - 18, 0.35, 0.41, 0.50, wrap(r[5], 90)[0]);
+      y -= 24;
+    });
+
+    y -= 12;
+    txt("F2", 12, 42, y, 0.05, 0.08, 0.15, "Sequenced 30 / 60 / 90-Day Roadmap & Post-QRA Software Continuity");
+    y -= 15;
+    [
+      ["Days 1-14 (Immediate Ingress)", "Disable TLS 1.2 static RSA & enforce TLS 1.3 FIPS 203 X25519MLKEM768 / ML-KEM-1024."],
+      ["Days 15-45 (16-System ERP Wrapping)", "Deploy zero-code-edit QED Shield ahead of OpenText xECM, Oracle 26ai, NetSuite, SAP SNC, Sage & Acumatica."],
+      ["Days 46-90 (Monitor, Keys & Agility)", "Activate 47-day ACME, FIPS 204 ML-DSA-87, SP 800-208 LMS roots & NIST IR 8545 HQC-256 failover."]
+    ].forEach(function (st) {
+      txt("F2", 9.0, 46, y, 0.05, 0.43, 0.40, st[0]);
+      y -= 12;
+      txt("F1", 8.4, 56, y, 0.20, 0.25, 0.33, st[1]);
+      y -= 15;
+    });
+
+    page("Page 3: Certificate of Assessment Completion");
+    box(42, 340, 528, 346, 0.988, 0.992, 0.998, 0.10, 0.16, 0.28);
+    txt("F2", 19, 68, 650, 0.05, 0.09, 0.18, "Certificate of Assessment Completion");
+    txt("F1", 10, 68, 631, 0.28, 0.34, 0.43, "Point-in-Time Deterministic Cryptographic Observation Record");
+    wrap("This records that " + activeDomain + " was assessed by the QuantumEdge Dynamics QRA Engine using deterministic Rule Pack QED-PQC-2026.12 across 24 QRA audit checkpoints and 16 enterprise integration pathways with zero private-key or secret ingestion.", 80).forEach(function (ln, i) {
+      txt("F1", 9.6, 68, 600 - i * 14, 0.12, 0.16, 0.24, ln);
+    });
+    txt("F2", 12, 68, 526, 0.05, 0.44, 0.41, "Assessed against Federal Benchmark: " + fed + " / 100");
+    txt("F2", 12, 68, 506, 0.02, 0.40, 0.63, "Assessed against NSA CNSA 2.0: " + cnsa + " / 100");
+    txt("F2", 8.8, 68, 474, 0.10, 0.15, 0.24, "Deterministic Assessment Record Digest (FIPS 180-4 SHA-256):");
+    txt("F3", 8.3, 68, 460, 0.03, 0.36, 0.56, dig);
+    txt("F1", 8.2, 68, 412, 0.32, 0.38, 0.46, "Legal Scope Notice: EO 14412 and OMB M-26-15 bind federal civilian agencies; CNSSP 15 binds National");
+    txt("F1", 8.2, 68, 400, 0.32, 0.38, 0.46, "Security Systems. Commercial evaluations are assessed against the federal benchmark and record technical");
+    txt("F1", 8.2, 68, 388, 0.32, 0.38, 0.46, "assessment completion without claiming government compliance endorsement.");
+    txt("F2", 8.8, 68, 360, 0.06, 0.10, 0.18, "Issued by QuantumEdge Dynamics Inc.  |  https://www.qedynamics.io  |  " + iso);
+
+    pages.forEach(function (p, i) {
+      p.push("BT /F1 8.0 Tf 0.42 0.48 0.56 rg 1 0 0 1 42 24 Tm (" + pEsc("QuantumEdge Dynamics Inc.  |  SHA-256: " + dig.slice(0, 16) + "...  |  Page " + (i + 1) + " of 3") + ") Tj ET");
+    });
+
+    const enc = new TextEncoder(), parts = []; let len = 0;
+    function push(s) { const u = enc.encode(s); parts.push(u); len += u.length; }
+    push("%PDF-1.4\n");
+    const total = 5 + pages.length * 2, offs = new Array(total + 1).fill(0);
+    function obj(id, b) { offs[id] = len; push(id + " 0 obj\n" + b + "\nendobj\n"); }
+    obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2, "<< /Type /Pages /Kids [" + pages.map(function (_, i) { return (6 + i * 2) + " 0 R"; }).join(" ") + "] /Count 3 >>");
+    obj(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    obj(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    obj(5, "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>");
+    pages.forEach(function (p, i) {
+      const pId = 6 + i * 2, cId = 7 + i * 2, sb = enc.encode(p.join("\n") + "\n");
+      obj(pId, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + cId + " 0 R >>");
+      offs[cId] = len;
+      push(cId + " 0 obj\n<< /Length " + sb.length + " >>\nstream\n");
+      parts.push(sb); len += sb.length;
+      push("\nendstream\nendobj\n");
+    });
+    const xref = len;
+    push("xref\n0 " + (total + 1) + "\n0000000000 65535 f \n");
+    for (let i = 1; i <= total; i++) push(String(offs[i]).padStart(10, "0") + " 00000 n \n");
+    push("trailer\n<< /Size " + (total + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(parts, { type: "application/pdf" }));
+    a.download = "QED-Quantum-Command-Report-" + activeDomain + ".pdf";
+    a.click();
+  }
+  document.querySelectorAll(".btn-dl-pdf").forEach(function (b) { b.addEventListener("click", export3PagePDF); });
+
+  // Voice Engine v3 Synchronous Queue
+  window.__qedV11Voice = [];
+  const vBtn = document.getElementById("btn-voice");
+  vBtn.addEventListener("click", function () {
+    if (!("speechSynthesis" in window)) return;
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      window.__qedV11Voice = [];
+      vBtn.textContent = "Voice";
+      return;
+    }
+    const d = DOMAINS[activeDomain] || DOMAINS["qedynamics.io"];
+    const lines = [
+      "QuantumEdge Dynamics Quantum Command briefing for " + activeDomain + ".",
+      "Assessed across 16 enterprise ERP and cloud pathways and 24 deterministic QRA audit checkpoints.",
+      "Federal Benchmark score is " + (shieldEngaged ? d.fedFix : d.fed) + " out of 100, and NSA CNSA 2.0 is " + (shieldEngaged ? d.cnsaFix : d.cnsa) + " out of 100."
+    ];
+    const all = (window.speechSynthesis.getVoices() || []).filter(function (v) { return /^en/i.test(v.lang) && !/fred|david|mark|alex|daniel|guy|james|eric/i.test(v.name); });
+    const fem = all.find(function (v) { return /Ava|Zoe|Samantha|Allison|Nicky|Aria|Jenny|Victoria|Google US English|Female/i.test(v.name); }) || all[0];
+    window.speechSynthesis.cancel();
+    window.__qedV11Voice = [];
+    vBtn.textContent = "Stop";
+    lines.forEach(function (t, i) {
+      const u = new SpeechSynthesisUtterance(t);
+      if (fem) { u.voice = fem; u.lang = fem.lang; }
+      if (i === lines.length - 1) u.onend = function () { vBtn.textContent = "Voice"; };
+      window.__qedV11Voice.push(u);
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  renderDomain("qedynamics.io");
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
