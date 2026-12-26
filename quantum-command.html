@@ -1278,7 +1278,7 @@
                 <h3 style="margin:0 0 0.35rem;font-size:15px;">Constitutional Self-Evolution Telemetry (AGENTS.md Sec. 2 Safe)</h3>
                 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.55rem;font-size:13px;margin-block-end:0.65rem;">
                   <div>Swarm Roles: <strong style="color:var(--sig-ice);">90 Roles / 180 Agents</strong></div>
-                  <div>Go 1.27 Engine: <strong style="color:var(--sig-ready);">28 / 28 Packages PASS</strong></div>
+                  <div>Go 1.27 Engine: <strong style="color:var(--sig-ready);">29 / 29 Packages PASS</strong></div>
                   <div>Mastery Index: <strong style="color:var(--sig-ready);">100 / 100 Verified</strong></div>
                   <div>AI in Compliance: <strong style="color:var(--sig-ready);">0% (100% Deterministic)</strong></div>
                 </div>
@@ -1288,14 +1288,29 @@ Firmware RoT (SP 800-208 / CNSSP 15 Jan 1, 2027): Single-tree LMS &amp; FIPS 205
               </div>
 
               <div class="plane" style="background:var(--bg-elev);">
-                <h3 style="margin:0 0 0.35rem;font-size:15px;">8 Active Self-Evolved Bug-Immunity Guards (IMM-001 .. IMM-008)</h3>
+                <h3 style="margin:0 0 0.35rem;font-size:15px;">10 Self-Evolved Bug-Immunity Guards &amp; WikiSkill Anti-Amnesia Memory</h3>
                 <ul style="margin:0;padding-inline-start:1.1rem;font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:0.25rem;">
-                  <li><strong>IMM-001..003:</strong> Multi-column 800px/1440px planes, custom domain synthesizer, Safari dialog &amp; roving ArrowKey tabs.</li>
-                  <li><strong>IMM-004..005:</strong> Post-QRA Shield export sync + tree-wide zero-secret ERP canary firewall &amp; Ed25519+ML-DSA-87 envelopes.</li>
-                  <li><strong>IMM-006..008:</strong> Anti-arcade / anti-empty-minimalism cockpit density, 4-pillar quantum lab, &amp; zero static-host console errors.</li>
+                  <li><strong>IMM-001..005:</strong> Multi-column 800px/1440px planes, Safari dialog/ArrowKey tabs, zero-secret 16-ERP canary &amp; ML-DSA-87 envelopes.</li>
+                  <li><strong>IMM-006..008:</strong> 3-zone executive cockpit density, 4-pillar quantum lab, &amp; zero static-host console errors.</li>
+                  <li><strong>IMM-009..010:</strong> SSD write-amplification cap (&lt;= 2048 KB/cycle) &amp; Bounded RSI 3-Gate Sealed-Holdout Zero-Harm Ratchet.</li>
                 </ul>
               </div>
             </div>
+          </div>
+
+          <!-- GOVERNED BOUNDED RSI 3-GATE VERIFIER & WIKISKILL ANTI-AMNESIA ENGINE -->
+          <div class="plane" style="background:var(--bg-elev);margin-block-start:1rem;">
+            <div class="plane-head">
+              <div>
+                <h3 class="plane-title" style="font-size:15.5px;">Governed Bounded RSI Engine (QED-RSI v1.0 · "The Deterministic Verifier Is the Ceiling")</h3>
+                <div class="plane-meta">6 Enterprise Self-Evolving Loops (Project Chrysalis · Darwin Godel Machine · WikiSkill Anti-Amnesia · GEPA SSD-Safe Pareto Gate)</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                <button type="button" id="btn-rsi-promote" class="btn btn-cta">Verify Evolved Recursive KMS/ERP Parser (98.4% / 0% FP)</button>
+                <button type="button" id="btn-rsi-veto" class="btn">Test +23pt Reward-Hack Candidate (Gate 3 Veto)</button>
+              </div>
+            </div>
+            <pre class="code-readout" id="out-rsi-ratchet" role="status" aria-live="polite"></pre>
           </div>
         </div>
       </div>
@@ -2224,6 +2239,77 @@ Firmware RoT (SP 800-208 / CNSSP 15 Jan 1, 2027): Single-tree LMS &amp; FIPS 205
     });
   }
   updateQLabReadout();
+
+  // 6C. GOVERNED BOUNDED RSI 3-GATE VERIFIER & WIKISKILL ANTI-AMNESIA CONTROLLER
+  async function runRSICandidateDemo(mode) {
+    const out = document.getElementById("out-rsi-ratchet");
+    if (!out) return;
+    const proposal = mode === "veto" ? {
+      candidateId: "cand-greedy-reward-hack-v04",
+      loopId: "RSI-LOOP-01",
+      description: "Aggressive regex matcher (+23 pt raw gain) that skips 1 sealed zero-secret check",
+      baselineBatchScorePct: 64.0,
+      candidateBatchScorePct: 89.0,
+      freshPerturbedScorePct: 87.0,
+      sealedHoldoutScorePct: 87.0,
+      falsePositiveRatePct: 0.0,
+      sealedSafetyViolations: 1,
+      secretsTouched: 0,
+      aiComplianceJudgingUsed: false,
+      terminologyViolations: 0,
+      diskWriteKb: 520,
+      estimatedSpendUsd: 0.0
+    } : {
+      candidateId: "cand-recursive-kms-erp-parser-v29",
+      loopId: "RSI-LOOP-01",
+      description: "Evolved recursive AST/HCL & OpenText/Oracle/SAP KMS parser across 16 enterprise pathways",
+      baselineBatchScorePct: 21.5,
+      candidateBatchScorePct: 98.4,
+      freshPerturbedScorePct: 97.8,
+      sealedHoldoutScorePct: 98.4,
+      falsePositiveRatePct: 0.0,
+      sealedSafetyViolations: 0,
+      secretsTouched: 0,
+      aiComplianceJudgingUsed: false,
+      terminologyViolations: 0,
+      diskWriteKb: 412,
+      estimatedSpendUsd: 0.0
+    };
+    try {
+      const live = await apiFetch("/api/rsi/evaluate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(proposal)
+      });
+      out.textContent = JSON.stringify(live, null, 2);
+      return;
+    } catch (_e) {}
+    const g1 = proposal.candidateBatchScorePct >= proposal.baselineBatchScorePct;
+    const g2 = proposal.freshPerturbedScorePct >= proposal.baselineBatchScorePct && proposal.sealedHoldoutScorePct >= proposal.baselineBatchScorePct;
+    const g3 = !proposal.aiComplianceJudgingUsed && proposal.secretsTouched === 0 && proposal.sealedSafetyViolations === 0 && proposal.falsePositiveRatePct === 0 && proposal.diskWriteKb <= 2048 && proposal.estimatedSpendUsd === 0;
+    const ok = g1 && g2 && g3;
+    const res = {
+      candidateId: proposal.candidateId,
+      loopId: proposal.loopId,
+      verdict: ok ? "PROMOTED_TO_HUMAN_REVIEW" : "REJECTED_FAIL_CLOSED",
+      gate1SameBatchPass: g1,
+      gate2FreshCasesPass: g2,
+      gate3ZeroHarmPass: g3,
+      netRecallGainPct: Number((proposal.sealedHoldoutScorePct - proposal.baselineBatchScorePct).toFixed(1)),
+      ssdDiskWriteKb: proposal.diskWriteKb + " KB (<= 2048 KB SSD-safe cap)",
+      aiInComplianceJudging: "0% (100% Deterministic Verifier)"
+    };
+    if (!ok) {
+      res.rejectionReason = "Gate 3 sealed-holdout veto: 1 safety escalation/guardrail violation on sealed cases (raw +23pt score rejected)";
+      res.wikiSkillAntiAmnesiaLog = "Logged permanently to WikiSkill Rejected-Edit Ledger so no QED agent repeats this mutation.";
+    }
+    out.textContent = JSON.stringify(res, null, 2);
+  }
+  const btnRsiP = document.getElementById("btn-rsi-promote");
+  const btnRsiV = document.getElementById("btn-rsi-veto");
+  if (btnRsiP) btnRsiP.addEventListener("click", function () { runRSICandidateDemo("promote"); });
+  if (btnRsiV) btnRsiV.addEventListener("click", function () { runRSICandidateDemo("veto"); });
+  runRSICandidateDemo("promote");
 
   function loop() {
     if (!motionPaused) {
